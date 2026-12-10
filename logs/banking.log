@@ -1,0 +1,17 @@
+2026-12-09 22:31:01,232 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-09 22:31:01,559 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-09 22:31:10,918 WARN [main] c.b.Main [Main.java:116] - Invalid menu choice: 10
+2026-12-09 22:31:12,253 INFO [main] c.b.Main [Main.java:112] - Banking Management System exited
+2026-12-09 22:35:35,532 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-09 22:35:35,856 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-09 22:35:37,271 WARN [main] c.b.Main [Main.java:116] - Invalid menu choice: 10
+2026-12-09 22:35:38,249 INFO [main] c.b.Main [Main.java:112] - Banking Management System exited
+2026-12-09 22:35:38,256 INFO [main] c.b.Main [Main.java:128] - Database connection closed
+2026-12-09 22:36:27,324 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-09 22:36:27,572 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-09 22:36:29,544 INFO [main] c.b.Main [Main.java:113] - Banking Management System exited
+2026-12-09 22:36:29,551 INFO [main] c.b.Main [Main.java:129] - Database connection closed
+2026-12-09 22:38:34,257 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-09 22:38:34,569 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-09 22:38:38,446 INFO [main] c.b.Main [Main.java:113] - Banking Management System exited
+2026-12-09 22:38:38,453 INFO [main] c.b.Main [Main.java:129] - Database connection closed

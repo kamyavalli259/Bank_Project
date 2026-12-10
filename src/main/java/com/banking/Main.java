@@ -1,5 +1,6 @@
 package com.banking;
 
+
 import java.sql.Connection;
 import java.sql.SQLException;
 //importing the Scanner class
@@ -8,11 +9,24 @@ import java.util.Scanner;
 import com.banking.database.DBConnection;
 import com.banking.operations.BankingOperations;
 import com.banking.utility.InputUtility;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main {
+	
+	private static final Logger logger = 
+			LoggerFactory.getLogger(Main.class);
 	public static void main(String[] args) {
 		int choice;
 		Connection conn = null;
+		
+		logger.info("Banking Management System started");
+		
+		//System.out.println("Log file location: " +
+		       // new java.io.File("logs/banking.log").getAbsolutePath());
+
+		//System.out.println("Log file exists: " +
+		        //new java.io.File("logs/banking.log").exists());
 		
 		System.out.println("====================================");
 		System.out.println("     BANKING MANAGEMENT SYSTEM    ");
@@ -29,10 +43,14 @@ public class Main {
 			conn = DBConnection.getConnection();
 			System.out.println("Database connection successful");
 			
+			logger.info("Database connection successful");
+			
 			
 		}catch(SQLException e) {
 			System.out.println(e.getMessage());
 			System.out.println("Connection with the database failed");
+			
+			logger.error("Database connection failed", e);
 			return;
 			
 		}
@@ -91,9 +109,12 @@ public class Main {
 				bo.viewTransactionHistory(keyboard, conn);
 				break;
 			case 9:
+				System.out.println("Thank you for using the Banking Management System!");
+				logger.info("Banking Management System exited");
 				break;
 			default:
 				System.out.println("Error: Invalid choice number");
+				logger.warn("Invalid menu choice: {}", choice);
 				break;	
 				
 			
@@ -101,7 +122,18 @@ public class Main {
 			
 		}while(choice!=9);
 		
-		keyboard.close();
+		// Close the database connection
+	    try {
+	        if (conn != null) {
+	            conn.close();
+	            logger.info("Database connection closed");
+	        }
+	    } catch (SQLException e) {
+	        logger.error("Unable to close database connection");
+	    }
+
+	    keyboard.close();
+	    System.out.println("Program ended successfully");
 	}
 
 }

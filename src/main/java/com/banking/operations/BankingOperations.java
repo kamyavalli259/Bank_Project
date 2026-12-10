@@ -17,6 +17,7 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import com.banking.utility.InputUtility;
 
@@ -217,7 +218,8 @@ public class BankingOperations extends BankOperations {
 						statement3.setLong(1, account_number);
 						statement3.setString(2, "DEPOSIT");
 						statement3.setBigDecimal(3, deposit_amount);
-						statement3.setString(4, "");
+						//statement3.setString(4, "");
+						statement3.setString(4, UUID.randomUUID().toString());
 						statement3.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));
 						int rows_inserted = statement3.executeUpdate();
 						if(rows_inserted>0) {
@@ -334,7 +336,8 @@ public class BankingOperations extends BankOperations {
 	                statement3.setLong(1, account_number);
 	                statement3.setString(2, "WITHDRAWAL");
 	                statement3.setBigDecimal(3, withdrawal_amount);
-	                statement3.setString(4, "");
+	                //statement3.setString(4, "");
+	                statement3.setString(4, UUID.randomUUID().toString());
 	                statement3.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));
 
 	                int rows_inserted = statement3.executeUpdate();
@@ -672,6 +675,44 @@ public class BankingOperations extends BankOperations {
 	            System.out.println("No transactions found");
 	            return;
 	        }
+	        
+	        //transaction filtering using Stream API 
+	        //Adding a filtering menu
+	        System.out.println("\nSelect Transaction Type:");
+	        System.out.println("1. All Transactions");
+	        System.out.println("2. Deposits");
+	        System.out.println("3. Withdrawals");
+	        System.out.println("4. Transfers");
+
+	        System.out.print("Enter your choice: ");
+	        int filterChoice = InputUtility.readInt(sc);
+
+	        while (filterChoice < 1 || filterChoice > 4) {
+	            System.out.println("Invalid choice. Please enter 1-4:");
+	            filterChoice = InputUtility.readInt(sc);
+	        }	        
+	        List<Transaction> filteredTransactions = transactions;
+
+	        switch (filterChoice) {
+
+	            case 1:
+	                break;
+	            case 2:
+	                filteredTransactions = transactions.stream()
+	                        .filter(t -> t.getTransaction_type().equals("DEPOSIT"))
+	                        .collect(Collectors.toList());
+	                break;
+	            case 3:
+	                filteredTransactions = transactions.stream()
+	                        .filter(t -> t.getTransaction_type().equals("WITHDRAWAL"))
+	                        .collect(Collectors.toList());
+	                break;
+	            case 4:
+	                filteredTransactions = transactions.stream()
+	                        .filter(t -> t.getTransaction_type().equals("TRANSFER"))
+	                        .collect(Collectors.toList());
+	                break;
+	        }
 
 	        /*System.out.println("========== TRANSACTION HISTORY ==========");
 	        System.out.printf(
@@ -695,8 +736,18 @@ public class BankingOperations extends BankOperations {
 	            System.out.println(t);
 	        }*/
 	        
-	        transactions.stream()
-            .forEach(t -> System.out.println(t));
+	        /*transactions.stream()
+            .forEach(t -> System.out.println(t));*/
+	        
+	        /*filteredTransactions.stream()
+	        .forEach(t -> System.out.println(t));*/
+	        
+	        if (filteredTransactions.isEmpty()) {
+	            System.out.println("No transactions found for the selected type.");
+	        } else {
+	            filteredTransactions.stream()
+	                    .forEach(t -> System.out.println(t));
+	        }
 
 	        System.out.println("--------------------------------------------------------------------------------------------------------------");
 	       
@@ -732,7 +783,7 @@ public class BankingOperations extends BankOperations {
 	        //count transactions
 	        long totalTransactions = transactions.stream().count();
 	        
-	        System.out.println("\n========== TRANSACTION SUMMARY ==========");
+	        System.out.println("\n========== TRANSACTION SUMMARY (ALL TYPES) ==========");
 
 	        System.out.println("Total Transactions : " + totalTransactions);
 
