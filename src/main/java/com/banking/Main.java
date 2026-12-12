@@ -115,9 +115,7 @@ public class Main {
 			default:
 				System.out.println("Error: Invalid choice number");
 				logger.warn("Invalid menu choice: {}", choice);
-				break;	
-				
-			
+				break;				
 			}
 			
 		}while(choice!=9);

@@ -1,5 +1,7 @@
 package com.banking.operations;
 import com.banking.BankOperations;
+import com.banking.exception.InsufficientBalanceException;
+import com.banking.exception.InvalidAccountException;
 import com.banking.model.Account;
 import com.banking.model.Customer;
 import com.banking.model.Transaction;
@@ -30,13 +32,31 @@ public class BankingOperations extends BankOperations {
 		//sc = new Scanner(System.in);
 		
 		System.out.println("Please enter your name: ");
-		String name = sc.nextLine();
-		
+		String name = InputUtility.readName(sc);
+		//checking for empty names and names exceeding the limit in the database
+		/*while (name.isEmpty() || name.length() > 100) {
+		    System.out.println("Invalid name. Please enter your name again:");
+		    name = InputUtility.readName(sc);
+		}*/
+
 		System.out.println("Please enter your email: ");
-		String email = sc.nextLine();
+		String email = InputUtility.readEmail(sc);
+		
+		//validate the email input
+		/*while (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
+		        || email.length() > 100) {
+		    System.out.println("Invalid email. Please enter a valid email:");
+		    email = sc.nextLine().trim();
+		}*/
 		
 		System.out.println("Please enter your phone number: ");
-		String phone_number = sc.nextLine();
+		String phone_number = InputUtility.readPhoneNumber(sc);
+		
+		//assuming 10 digit phone number without spaces, hyphens, or country codes
+		/*while (!phone_number.matches("[0-9]{10}")) {
+		    System.out.println("Invalid phone number. Please enter 10 digits:");
+		    phone_number = sc.nextLine().trim();
+		}*/
 		
 		Customer c = new Customer(name, email, phone_number);
 		
@@ -173,226 +193,266 @@ public class BankingOperations extends BankOperations {
 		}		
 	}
 	
+	
 	public boolean depositMoney(Scanner sc, Connection conn) {
-		//account number and amount they want to deposit
-		System.out.println("Please enter your account number: ");
-		long account_number = InputUtility.readLong(sc);
-		
-		String sql = ("SELECT * FROM accounts WHERE account_number = ?");
-		try {	
-			PreparedStatement statement = conn.prepareStatement(sql);
-			statement.setLong(1, account_number);
-			ResultSet rs = statement.executeQuery();
-			if(rs.next()) {
-				//get the amount of money want to deposit
-				System.out.println("Please enter the deposit Amount: ");
-				//double deposit_amount = InputUtility.readDouble(sc);
-				BigDecimal deposit_amount = InputUtility.readBigDecimal(sc);
-				while(deposit_amount.compareTo(BigDecimal.ZERO) <= 0) {
-					System.out.println("Deposit Amount must be greater than zero. Please enter again: ");
-					deposit_amount = InputUtility.readBigDecimal(sc);		
-				}
-				//current balance
-				BigDecimal existingBalance = rs.getBigDecimal("balance");
-				//add the deposit amount 
-				existingBalance = existingBalance.add(deposit_amount);
-				String sql2 = "UPDATE accounts SET balance = ? WHERE account_number = ?";
-				try {
-					PreparedStatement statement1 = conn.prepareStatement(sql2);
-					statement1.setBigDecimal(1, existingBalance);
-					statement1.setLong(2,  account_number);
-					int rowsUpdate = statement1.executeUpdate();
-					
-					if(rowsUpdate> 0) {
-						System.out.println("Deposit successful!");
-						System.out.println("Updated Balance: "+existingBalance);		
-					}else {
-						System.out.println("Not able to update");
-						return false;
-					}
-					statement1.close();
-					String sql3 = "INSERT INTO transactions(account_number, transaction_type, amount, transaction_reference, transaction_date)" +
-								"VALUES(?, ?, ?, ?, ?)";
-					try {
-						PreparedStatement statement3 = conn.prepareStatement(sql3);
-						statement3.setLong(1, account_number);
-						statement3.setString(2, "DEPOSIT");
-						statement3.setBigDecimal(3, deposit_amount);
-						//statement3.setString(4, "");
-						statement3.setString(4, UUID.randomUUID().toString());
-						statement3.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));
-						int rows_inserted = statement3.executeUpdate();
-						if(rows_inserted>0) {
-							System.out.println("Successfully reported transaction!");
-							
-						}else {
-							System.out.println("Unable to report trasaction");
-							return false;
-						}
-						statement3.close();
-				}catch(SQLException e) {
-					System.out.println(e.getMessage());
-					System.out.println("Something went wrong while trying to report the transaction");
-					return false;		
-					}
-				}catch(SQLException e) {
-					System.out.println(e.getMessage());
-					System.out.println("Deposit failed");
-					return false;					
-				}				
-				
-			} else {
-				System.out.println("Account not found");
-				return false;
-			}
-			rs.close();
-			statement.close();
-		} catch (SQLException e) {
-			System.out.println(e.getMessage());
-			System.out.println("Unable to retrieve account");
-			return false;			
-		}	
-		return true;		
-	}
-	
-	
-	public boolean withdrawMoney(Scanner sc, Connection conn) {
 
-	    // Get the account number
 	    System.out.println("Please enter your account number: ");
 	    long account_number = InputUtility.readLong(sc);
 
-	    String sql = "SELECT * FROM accounts WHERE account_number = ?";
+	    System.out.println("Please enter the deposit amount: ");
+	    BigDecimal deposit_amount = InputUtility.readBigDecimal(sc);
+
+	    while (deposit_amount.compareTo(BigDecimal.ZERO) <= 0
+	            || deposit_amount.stripTrailingZeros().scale() > 2) {
+
+	        System.out.println("Please enter a valid deposit amount:");
+	        deposit_amount = InputUtility.readBigDecimal(sc);
+	    }
+
+	    String sql = "SELECT * FROM accounts WHERE account_number = ? FOR UPDATE";
 
 	    try {
-	        PreparedStatement statement = conn.prepareStatement(sql);
-	        statement.setLong(1, account_number);
 
-	        ResultSet rs = statement.executeQuery();
+	        if (!conn.getAutoCommit()) {
+	            System.out.println("Another transaction is already active");
+	            return false;
+	        }
 
-	        if (rs.next()) {
+	        // Disable auto-commit
+	        conn.setAutoCommit(false);
 
-	            // Get the withdrawal amount
-	            System.out.println("Please enter the withdrawal amount: ");
-	            BigDecimal withdrawal_amount = InputUtility.readBigDecimal(sc);
+	        try {
 
-	            while (withdrawal_amount.compareTo(BigDecimal.ZERO) <= 0) {
+	            BigDecimal existingBalance;
 
-	                System.out.println("Withdrawal amount must be greater than zero. Please enter again: ");
-	                withdrawal_amount = InputUtility.readBigDecimal(sc);
+	            // Retrieve the account balance
+	            try (PreparedStatement statement = conn.prepareStatement(sql)) {
+
+	                statement.setLong(1, account_number);
+
+	                try (ResultSet rs = statement.executeQuery()) {
+
+	                    if (rs.next()) {
+	                        existingBalance = rs.getBigDecimal("balance");
+	                    } else {
+	                        throw new InvalidAccountException("Account not found");
+	                    }
+	                }
 	            }
 
-	            // Get the balance from the database
-	            BigDecimal existingBalance = rs.getBigDecimal("balance");
+	            // Calculate the updated balance
+	            existingBalance = existingBalance.add(deposit_amount);
 
-	            // Check sufficient balance
-	            if (withdrawal_amount.compareTo(existingBalance) > 0) {
-
-	                System.out.println("Insufficient balance");
-	                System.out.println("Available balance: " + existingBalance);
-
-	                rs.close();
-	                statement.close();
-
-	                return false;
-	            }
-
-	            // Subtract the withdrawal amount
-	            existingBalance = existingBalance.subtract(withdrawal_amount);
-
-	            // Update the database
+	            // Update the account balance
 	            String sql2 = "UPDATE accounts SET balance = ? WHERE account_number = ?";
 
-	            PreparedStatement statement1 = conn.prepareStatement(sql2);
+	            try (PreparedStatement statement1 = conn.prepareStatement(sql2)) {
 
-	            statement1.setBigDecimal(1, existingBalance);
-	            statement1.setLong(2, account_number);
+	                statement1.setBigDecimal(1, existingBalance);
+	                statement1.setLong(2, account_number);
 
-	            int rowsUpdate = statement1.executeUpdate();
+	                int rowsUpdate = statement1.executeUpdate();
 
-	            statement1.close();
-
-	            if (rowsUpdate > 0) {
-
-	                System.out.println("Balance Updated!");
-
-	            } else {
-
-	                System.out.println("Not able to update");
-
-	                rs.close();
-	                statement.close();
-
-	                return false;
+	                if (rowsUpdate != 1) {
+	                    throw new SQLException("Unable to update balance");
+	                }
 	            }
 
-	            // Record the withdrawal in the transactions table
-	            String sql3 = "INSERT INTO transactions(account_number, transaction_type, amount, transaction_reference, transaction_date) "
-	                        + "VALUES (?, ?, ?, ?, ?)";
+	            // Record the deposit transaction
+	            String sql3 = "INSERT INTO transactions "
+	                    + "(account_number, transaction_type, amount, "
+	                    + "transaction_reference, transaction_date) "
+	                    + "VALUES (?, ?, ?, ?, ?)";
 
-	            try {
-	                PreparedStatement statement3 = conn.prepareStatement(sql3);
+	            try (PreparedStatement statement3 = conn.prepareStatement(sql3)) {
 
 	                statement3.setLong(1, account_number);
-	                statement3.setString(2, "WITHDRAWAL");
-	                statement3.setBigDecimal(3, withdrawal_amount);
-	                //statement3.setString(4, "");
+	                statement3.setString(2, "DEPOSIT");
+	                statement3.setBigDecimal(3, deposit_amount);
 	                statement3.setString(4, UUID.randomUUID().toString());
 	                statement3.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));
 
 	                int rows_inserted = statement3.executeUpdate();
 
-	                statement3.close();
-
-	                if (rows_inserted > 0) {
-
-	                    System.out.println("Successfully reported transaction!");
-	                    System.out.println("Withdrawal successful!");
-	                    System.out.println("Updated Balance: " + existingBalance);
-
-	                } else {
-
-	                    System.out.println("Unable to report transaction");
-
-	                    rs.close();
-	                    statement.close();
-
-	                    return false;
+	                if (rows_inserted != 1) {
+	                    throw new SQLException("Unable to report transaction");
 	                }
-
-	            } catch (SQLException e) {
-
-	                System.out.println(e.getMessage());
-	                System.out.println("Something went wrong while trying to report the transaction");
-
-	                rs.close();
-	                statement.close();
-
-	                return false;
 	            }
 
-	        } else {
+	            // Commit both database operations
+	            conn.commit();
 
-	            System.out.println("Account not found");
+	            System.out.println("Successfully reported transaction!");
+	            System.out.println("Deposit successful!");
+	            System.out.println("Updated Balance: " + existingBalance);
 
-	            rs.close();
-	            statement.close();
+	        } catch (SQLException | InvalidAccountException e) {
+
+	            // Undo the database changes
+	            conn.rollback();
+
+	            System.out.println(e.getMessage());
+	            System.out.println("Deposit failed");
+
+	            conn.setAutoCommit(true);
 
 	            return false;
 	        }
 
-	        rs.close();
-	        statement.close();
+	        // Restore auto-commit
+	        conn.setAutoCommit(true);
+
+	        return true;
 
 	    } catch (SQLException e) {
 
 	        System.out.println(e.getMessage());
-	        System.out.println("Unable to complete withdrawal");
+	        System.out.println("Database transaction or connection error");
+	        System.out.println("Verify the deposit status before retrying");
+
+	        try {
+	            conn.close();
+	        } catch (SQLException ex) {
+	            System.out.println("Unable to close database connection");
+	        }
 
 	        return false;
 	    }
+	}
+	
+	@Override
+	public boolean withdrawMoney(Scanner sc, Connection conn) {
 
-	    return true;
+	    System.out.println("Please enter your account number: ");
+	    long account_number = InputUtility.readLong(sc);
+
+	    System.out.println("Please enter the withdrawal amount: ");
+	    BigDecimal withdrawal_amount = InputUtility.readBigDecimal(sc);
+
+	    while (withdrawal_amount.compareTo(BigDecimal.ZERO) <= 0
+	            || withdrawal_amount.stripTrailingZeros().scale() > 2) {
+
+	        System.out.println("Please enter a valid withdrawal amount:");
+	        withdrawal_amount = InputUtility.readBigDecimal(sc);
+	    }
+
+	    String sql = "SELECT * FROM accounts WHERE account_number = ? FOR UPDATE";
+
+	    try {
+
+	        if (!conn.getAutoCommit()) {
+	            System.out.println("Another transaction is already active");
+	            return false;
+	        }
+
+	        // Disable auto-commit
+	        conn.setAutoCommit(false);
+
+	        try {
+
+	            BigDecimal existingBalance;
+
+	            // Retrieve the account balance
+	            try (PreparedStatement statement = conn.prepareStatement(sql)) {
+
+	                statement.setLong(1, account_number);
+
+	                try (ResultSet rs = statement.executeQuery()) {
+
+	                    if (rs.next()) {
+	                        existingBalance = rs.getBigDecimal("balance");
+	                    } else {
+	                        throw new InvalidAccountException("Account not found");
+	                    }
+	                }
+	            }
+
+	            // Check sufficient balance
+	            if (withdrawal_amount.compareTo(existingBalance) > 0) {
+
+	                System.out.println("Available Balance: " + existingBalance);
+
+	                throw new InsufficientBalanceException("Insufficient balance");
+	            }
+
+	            // Subtract the withdrawal amount
+	            existingBalance = existingBalance.subtract(withdrawal_amount);
+
+	            // Update the account balance
+	            String sql2 = "UPDATE accounts SET balance = ? WHERE account_number = ?";
+
+	            try (PreparedStatement statement1 = conn.prepareStatement(sql2)) {
+
+	                statement1.setBigDecimal(1, existingBalance);
+	                statement1.setLong(2, account_number);
+
+	                int rowsUpdate = statement1.executeUpdate();
+
+	                if (rowsUpdate != 1) {
+	                    throw new SQLException("Unable to update balance");
+	                }
+	            }
+
+	            // Record the withdrawal transaction
+	            String sql3 = "INSERT INTO transactions "
+	                    + "(account_number, transaction_type, amount, "
+	                    + "transaction_reference, transaction_date) "
+	                    + "VALUES (?, ?, ?, ?, ?)";
+
+	            try (PreparedStatement statement3 = conn.prepareStatement(sql3)) {
+
+	                statement3.setLong(1, account_number);
+	                statement3.setString(2, "WITHDRAWAL");
+	                statement3.setBigDecimal(3, withdrawal_amount);
+	                statement3.setString(4, UUID.randomUUID().toString());
+	                statement3.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));
+
+	                int rows_inserted = statement3.executeUpdate();
+
+	                if (rows_inserted != 1) {
+	                    throw new SQLException("Unable to report transaction");
+	                }
+	            }
+
+	            // Commit both database operations
+	            conn.commit();
+
+	            System.out.println("Successfully reported transaction!");
+	            System.out.println("Withdrawal successful!");
+	            System.out.println("Updated Balance: " + existingBalance);
+
+	        } catch (SQLException | InvalidAccountException | InsufficientBalanceException e) {
+
+	            // Undo the database changes
+	            conn.rollback();
+
+	            System.out.println(e.getMessage());
+	            System.out.println("Withdrawal failed");
+
+	            conn.setAutoCommit(true);
+
+	            return false;
+	        }
+
+	        // Restore auto-commit
+	        conn.setAutoCommit(true);
+
+	        return true;
+
+	    } catch (SQLException e) {
+
+	        System.out.println(e.getMessage());
+	        System.out.println("Database transaction or connection error");
+	        System.out.println("Verify the withdrawal status before retrying");
+
+	        try {
+	            conn.close();
+	        } catch (SQLException ex) {
+	            System.out.println("Unable to close database connection");
+	        }
+
+	        return false;
+	    }
 	}
 	
 	//retrieve info from MySQL
@@ -414,13 +474,13 @@ public class BankingOperations extends BankOperations {
 	            System.out.println("Available Balance: $" + balance);
 
 	        } else {
-	            System.out.println("Account not found");
+	            throw new InvalidAccountException("Account not found");
 	        }
 
 	        rs.close();
 	        statement.close();
 
-	    } catch (SQLException e) {
+	    } catch (SQLException | InvalidAccountException e) {
 	        System.out.println(e.getMessage());
 	        System.out.println("Unable to retrieve account balance");
 	    }
@@ -447,8 +507,8 @@ public class BankingOperations extends BankOperations {
 	    System.out.println("Please enter the transfer amount:");
 	    BigDecimal transfer_amount = InputUtility.readBigDecimal(sc);
 
-	    while (transfer_amount.compareTo(BigDecimal.ZERO) <= 0
-	            || transfer_amount.stripTrailingZeros().scale() > 2) {
+	    while (transfer_amount.compareTo(BigDecimal.ZERO) <= 0)
+	            {
 
 	        System.out.println("Please enter a valid transfer amount:");
 	        transfer_amount = InputUtility.readBigDecimal(sc);
@@ -467,48 +527,34 @@ public class BankingOperations extends BankOperations {
 	        conn.setAutoCommit(false);
 
 	        try {
-	            BigDecimal firstBalance;
-	            BigDecimal secondBalance;
+	            BigDecimal senderBalance;
+	            BigDecimal receiverBalance;
 
 	            try (PreparedStatement statement = conn.prepareStatement(sql)) {
 
 	                // Retrieve first account
-	                statement.setLong(1, Math.min(sender_account, receiver_account));
+	                //statement.setLong(1, Math.min(sender_account, receiver_account));
+	            	statement.setLong(1, sender_account);
 
 	                try (ResultSet rs = statement.executeQuery()) {
 	                    if (!rs.next()) {
-	                        throw new SQLException("Account not found");
+	                        throw new InvalidAccountException("Account not found");
 	                    }
-
-	                    firstBalance = rs.getBigDecimal("balance");
+	                    senderBalance = rs.getBigDecimal("balance");
 	                }
 
 	                // Retrieve second account
-	                statement.setLong(1, Math.max(sender_account, receiver_account));
-
+	                statement.setLong(1, receiver_account);
 	                try (ResultSet rs = statement.executeQuery()) {
 	                    if (!rs.next()) {
-	                        throw new SQLException("Account not found");
+	                        throw new InvalidAccountException("Account not found");
 	                    }
-
-	                    secondBalance = rs.getBigDecimal("balance");
+	                    receiverBalance = rs.getBigDecimal("balance");
 	                }
 	            }
-
-	            BigDecimal senderBalance;
-	            BigDecimal receiverBalance;
-
-	            if (sender_account < receiver_account) {
-	                senderBalance = firstBalance;
-	                receiverBalance = secondBalance;
-	            } else {
-	                senderBalance = secondBalance;
-	                receiverBalance = firstBalance;
-	            }
-
 	            // Step 4: Check sufficient balance
 	            if (transfer_amount.compareTo(senderBalance) > 0) {
-	                throw new SQLException("Insufficient balance");
+	                throw new InsufficientBalanceException("Insufficient balance");
 	            }
 
 	            // Step 5: Calculate new balances
@@ -582,7 +628,7 @@ public class BankingOperations extends BankOperations {
 	            System.out.println("Receiver Balance: $" + receiverBalance);
 	            System.out.println("Transaction Reference: " + reference);
 
-	        } catch (SQLException e) {
+	        } catch (SQLException | InvalidAccountException| InsufficientBalanceException e) {
 
 	            // Undo all changes if something fails
 	            conn.rollback();
@@ -600,8 +646,7 @@ public class BankingOperations extends BankOperations {
 	        System.out.println(e.getMessage());
 	        System.out.println("Database transaction or connection error");
 	        System.out.println("Verify the transfer status before retrying");
-
-	        // Do not reuse a potentially unsafe connection
+	        //closing the database connection
 	        try {
 	            conn.close();
 	        } catch (SQLException ex) {
@@ -619,9 +664,8 @@ public class BankingOperations extends BankOperations {
 		- Lambda expressions: Filter transactions by type.
 		- Stream API: Calculate total deposits, withdrawals, and transfers.
 	 */
-	@Override
-	public void viewTransactionHistory(Scanner sc, Connection conn) {
 
+	public void viewTransactionHistory(Scanner sc, Connection conn) {
 	    System.out.println("Please enter your account number:");
 	    long account_number = InputUtility.readLong(sc);
 
@@ -635,7 +679,6 @@ public class BankingOperations extends BankOperations {
 
 	    try {
 	        PreparedStatement statement = conn.prepareStatement(sql);
-
 	        statement.setLong(1, account_number);
 
 	        ResultSet rs = statement.executeQuery();
@@ -694,7 +737,6 @@ public class BankingOperations extends BankOperations {
 	        List<Transaction> filteredTransactions = transactions;
 
 	        switch (filterChoice) {
-
 	            case 1:
 	                break;
 	            case 2:
