@@ -32,7 +32,7 @@ public class Transaction {
 		return account_number;
 	}
 
-	public void setAccount_number(int account_number) {
+	public void setAccount_number(long account_number) {
 		this.account_number = account_number;
 	}
 

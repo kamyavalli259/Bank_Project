@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CurrentAccount.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BankingManagementSystemMaven</a> &gt; <a href="index.source.html" class="el_package">com.banking.model</a> &gt; <span class="el_source">CurrentAccount.java</span></div><h1>CurrentAccount.java</h1><pre class="source lang-java linenums">package com.banking.model;
+
+import java.math.BigDecimal;
+
+public class CurrentAccount extends Account{
+
+	public CurrentAccount(int customer_id, BigDecimal balance, String created_date) {
+<span class="nc" id="L8">		super(customer_id, &quot;Current&quot;, balance, created_date);</span>
+<span class="nc" id="L9">	}</span>
+	
+	
+	//no overdrafts allowed
+	//Balance must be $0
+	@Override
+	public BigDecimal getMinimumBalance() {
+<span class="nc" id="L16">		return BigDecimal.ZERO;</span>
+	}
+	
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

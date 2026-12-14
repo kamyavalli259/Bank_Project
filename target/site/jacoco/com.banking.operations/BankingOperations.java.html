@@ -1,0 +1,931 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BankingOperations.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BankingManagementSystemMaven</a> &gt; <a href="index.source.html" class="el_package">com.banking.operations</a> &gt; <span class="el_source">BankingOperations.java</span></div><h1>BankingOperations.java</h1><pre class="source lang-java linenums">package com.banking.operations;
+import com.banking.BankOperations;
+import com.banking.exception.InsufficientBalanceException;
+import com.banking.exception.InvalidAccountException;
+import com.banking.model.Account;
+import com.banking.model.CurrentAccount;
+import com.banking.model.Customer;
+import com.banking.model.SavingsAccount;
+import com.banking.model.Transaction;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import com.banking.utility.InputUtility;
+
+
+<span class="nc" id="L29">public class BankingOperations extends BankOperations {</span>
+	
+	
+	//creating a customer and returning it
+	public Customer createCustomer(Scanner sc, Connection conn) {
+		//sc = new Scanner(System.in);
+		
+<span class="nc" id="L36">		System.out.println(&quot;Please enter your name: &quot;);</span>
+<span class="nc" id="L37">		String name = InputUtility.readName(sc);</span>
+		//checking for empty names and names exceeding the limit in the database
+		/*while (name.isEmpty() || name.length() &gt; 100) {
+		    System.out.println(&quot;Invalid name. Please enter your name again:&quot;);
+		    name = InputUtility.readName(sc);
+		}*/
+
+<span class="nc" id="L44">		System.out.println(&quot;Please enter your email: &quot;);</span>
+<span class="nc" id="L45">		String email = InputUtility.readEmail(sc);</span>
+		
+		//validate the email input
+		/*while (!email.matches(&quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)
+		        || email.length() &gt; 100) {
+		    System.out.println(&quot;Invalid email. Please enter a valid email:&quot;);
+		    email = sc.nextLine().trim();
+		}*/
+		
+<span class="nc" id="L54">		System.out.println(&quot;Please enter your phone number: &quot;);</span>
+<span class="nc" id="L55">		String phone_number = InputUtility.readPhoneNumber(sc);</span>
+		
+		//assuming 10 digit phone number without spaces, hyphens, or country codes
+		/*while (!phone_number.matches(&quot;[0-9]{10}&quot;)) {
+		    System.out.println(&quot;Invalid phone number. Please enter 10 digits:&quot;);
+		    phone_number = sc.nextLine().trim();
+		}*/
+		
+<span class="nc" id="L63">		Customer c = new Customer(name, email, phone_number);</span>
+		
+<span class="nc" id="L65">		String sql = &quot;INSERT INTO customers (customer_name, email, phone) VALUES(?, ?, ?)&quot;;</span>
+		
+		//prepared statement
+		try {
+<span class="nc" id="L69">			PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);</span>
+			
+<span class="nc" id="L71">			statement.setString(1, &quot;&quot;+c.getCustomer_name());</span>
+<span class="nc" id="L72">			statement.setString(2, &quot;&quot;+c.getEmail());</span>
+<span class="nc" id="L73">			statement.setString(3, &quot;&quot;+c.getPhone());</span>
+			
+			
+<span class="nc" id="L76">			statement.executeUpdate();</span>
+			
+<span class="nc" id="L78">			ResultSet rs = statement.getGeneratedKeys();</span>
+<span class="nc" id="L79">			int customer_id = -1;</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">			if(rs.next()){</span>
+				//get the first id
+<span class="nc" id="L82">				customer_id = rs.getInt(1);</span>
+<span class="nc" id="L83">				System.out.println(&quot;Your customer ID is: &quot;+ customer_id);</span>
+				
+			}
+			
+<span class="nc" id="L87">			statement.close();</span>
+			
+			
+		
+<span class="nc" id="L91">		} catch (SQLException e) {</span>
+<span class="nc" id="L92">			System.out.println(e.getMessage());</span>
+<span class="nc" id="L93">			System.out.println(&quot;Could not add customer to database&quot;);</span>
+<span class="nc" id="L94">			return null; </span>
+<span class="nc" id="L95">		}</span>
+		//sc.close();
+<span class="nc" id="L97">		System.out.println(&quot;Customer created Successfully&quot;);</span>
+<span class="nc" id="L98">		return c;</span>
+	}
+	
+	public Account createBankAccount(Scanner sc, Connection conn) {		
+<span class="nc" id="L102">		System.out.println(&quot;Please enter your customer_id: &quot;);</span>
+<span class="nc" id="L103">		int customer_id = InputUtility.readInt(sc);</span>
+		
+<span class="nc" id="L105">		System.out.println(&quot;Please select account type(Savings/Current): &quot;);</span>
+<span class="nc" id="L106">		String acc_type = sc.nextLine().trim();</span>
+		
+<span class="nc bnc" id="L108" title="All 4 branches missed.">		while (!acc_type.toLowerCase().equals(&quot;savings&quot;) &amp;&amp; !acc_type.toLowerCase().equals(&quot;current&quot;)) {		</span>
+<span class="nc" id="L109">			System.out.println(&quot;Account selected should be savings or current&quot;);</span>
+<span class="nc" id="L110">			System.out.println(&quot;Please select account type(Savings/Current): &quot;);</span>
+<span class="nc" id="L111">			acc_type = sc.nextLine().trim();	</span>
+		}
+		
+<span class="nc" id="L114">		LocalDate today = LocalDate.now();</span>
+		Account a;		
+<span class="nc bnc" id="L116" title="All 2 branches missed.">		if (acc_type.equalsIgnoreCase(&quot;Savings&quot;)) {</span>
+<span class="nc" id="L117">		    a = new SavingsAccount(customer_id, BigDecimal.ZERO,</span>
+<span class="nc" id="L118">		                          today.toString());</span>
+		} else {
+<span class="nc" id="L120">		    a = new CurrentAccount(customer_id, BigDecimal.ZERO,</span>
+<span class="nc" id="L121">		                          today.toString());</span>
+		}
+		//runtime Polymorphism
+<span class="nc" id="L124">		BigDecimal minimumBalance = a.getMinimumBalance();</span>
+<span class="nc" id="L125">		System.out.println(&quot;Minimum balance required: $&quot; + minimumBalance);</span>
+		
+		//accept and validate the initial deposit 
+<span class="nc" id="L128">		System.out.println(&quot;Please enter your initial deposit:&quot;);</span>
+<span class="nc" id="L129">		BigDecimal initialBalance = InputUtility.readBigDecimal(sc);</span>
+
+<span class="nc bnc" id="L131" title="All 2 branches missed.">		while (initialBalance.compareTo(minimumBalance) &lt; 0) {</span>
+<span class="nc" id="L132">		    System.out.println(&quot;Invalid initial deposit.&quot;);</span>
+<span class="nc" id="L133">		    System.out.println(&quot;Please enter at least $&quot; </span>
+		                       + minimumBalance 
+		                       + &quot; with no more than two decimal places:&quot;);
+
+<span class="nc" id="L137">		    initialBalance = InputUtility.readBigDecimal(sc);</span>
+		}
+
+<span class="nc" id="L140">		a.setBalance(initialBalance);</span>
+		
+<span class="nc" id="L142">		String sql = &quot;INSERT INTO accounts &quot;</span>
+		        + &quot;(customer_id, account_type, balance, create_date) &quot;
+		        + &quot;VALUES (?, ?, ?, ?)&quot;;
+
+		try {
+<span class="nc bnc" id="L147" title="All 2 branches missed.">		    if (!conn.getAutoCommit()) {</span>
+<span class="nc" id="L148">		        System.out.println(&quot;Another transaction is already active&quot;);</span>
+<span class="nc" id="L149">		        return null;</span>
+		    }
+<span class="nc" id="L151">		    conn.setAutoCommit(false);</span>
+		    try {
+
+		        // Step 1: Insert the account
+<span class="nc" id="L155">		        try (PreparedStatement statement = conn.prepareStatement(</span>
+		                sql, Statement.RETURN_GENERATED_KEYS)) {
+
+<span class="nc" id="L158">		            statement.setInt(1, a.getCustomerId());</span>
+<span class="nc" id="L159">		            statement.setString(2, a.getAccountType());</span>
+<span class="nc" id="L160">		            statement.setBigDecimal(3, a.getBalance());</span>
+<span class="nc" id="L161">		            statement.setString(4, a.getDate());</span>
+
+<span class="nc bnc" id="L163" title="All 2 branches missed.">		            if (statement.executeUpdate() != 1) {</span>
+<span class="nc" id="L164">		                throw new SQLException(&quot;Account creation failed&quot;);</span>
+		            }
+
+		            // Retrieve the generated account number
+<span class="nc" id="L168">		            try (ResultSet rs = statement.getGeneratedKeys()) {</span>
+
+<span class="nc bnc" id="L170" title="All 2 branches missed.">		                if (rs.next()) {</span>
+<span class="nc" id="L171">		                    long account_id = rs.getLong(1);</span>
+<span class="nc" id="L172">		                    a.setAccountNumber(account_id);</span>
+<span class="nc" id="L173">		                } else {</span>
+<span class="nc" id="L174">		                    throw new SQLException(&quot;Account number not generated&quot;);</span>
+		                }
+		            }
+		        }
+
+		        // Step 2: Record the initial deposit
+<span class="nc bnc" id="L180" title="All 2 branches missed.">		        if (initialBalance.compareTo(BigDecimal.ZERO) &gt; 0) {</span>
+
+<span class="nc" id="L182">		            String sql2 = &quot;INSERT INTO transactions &quot;</span>
+		                    + &quot;(account_number, transaction_type, amount, &quot;
+		                    + &quot;transaction_reference, transaction_date) &quot;
+		                    + &quot;VALUES (?, ?, ?, ?, ?)&quot;;
+
+<span class="nc" id="L187">		            try (PreparedStatement statement2 =</span>
+<span class="nc" id="L188">		                    conn.prepareStatement(sql2)) {</span>
+
+<span class="nc" id="L190">		                statement2.setLong(1, a.getAccountNumber());</span>
+<span class="nc" id="L191">		                statement2.setString(2, &quot;DEPOSIT&quot;);</span>
+<span class="nc" id="L192">		                statement2.setBigDecimal(3, initialBalance);</span>
+<span class="nc" id="L193">		                statement2.setString(4, UUID.randomUUID().toString());</span>
+<span class="nc" id="L194">		                statement2.setTimestamp(5,</span>
+<span class="nc" id="L195">		                        Timestamp.valueOf(LocalDateTime.now()));</span>
+
+<span class="nc bnc" id="L197" title="All 2 branches missed.">		                if (statement2.executeUpdate() != 1) {</span>
+<span class="nc" id="L198">		                    throw new SQLException(&quot;Initial deposit failed&quot;);</span>
+		                }
+		            }
+		        }
+
+		        // Step 3: Save both operations
+<span class="nc" id="L204">		        conn.commit();</span>
+
+<span class="nc" id="L206">		        System.out.println(&quot;Account created successfully!&quot;);</span>
+<span class="nc" id="L207">		        System.out.println(&quot;Account Number: &quot; + a.getAccountNumber());</span>
+<span class="nc" id="L208">		        System.out.println(&quot;Account Type: &quot; + a.getAccountType());</span>
+<span class="nc" id="L209">		        System.out.println(&quot;Initial Balance: $&quot; + a.getBalance());</span>
+
+<span class="nc" id="L211">		    } catch (SQLException e) {</span>
+
+<span class="nc" id="L213">		        conn.rollback();</span>
+
+<span class="nc" id="L215">		        System.out.println(e.getMessage());</span>
+<span class="nc" id="L216">		        System.out.println(&quot;Account creation failed&quot;);</span>
+
+<span class="nc" id="L218">		        conn.setAutoCommit(true);</span>
+<span class="nc" id="L219">		        return null;</span>
+<span class="nc" id="L220">		    }</span>
+
+<span class="nc" id="L222">		    conn.setAutoCommit(true);</span>
+<span class="nc" id="L223">		    return a;</span>
+
+<span class="nc" id="L225">		} catch (SQLException e) {</span>
+<span class="nc" id="L226">			System.out.println(e.getMessage());</span>
+<span class="nc" id="L227">		    System.out.println(&quot;Database transaction or connection error&quot;);</span>
+<span class="nc" id="L228">		    System.out.println(&quot;Verify account creation status before retrying&quot;);</span>
+
+		    try {
+<span class="nc" id="L231">		        conn.close();</span>
+<span class="nc" id="L232">		    } catch (SQLException ex) {</span>
+<span class="nc" id="L233">		        System.out.println(&quot;Unable to close database connection&quot;);</span>
+<span class="nc" id="L234">		    }</span>
+
+<span class="nc" id="L236">		    return null;</span>
+		}
+	}// Closes the createBankAccount() method
+	
+	
+	//Customer object
+	//is that customer with email
+	public void viewCustomerDetails(Scanner sc, Connection conn) {
+<span class="nc" id="L244">		System.out.println(&quot;Please enter your email: &quot;);</span>
+<span class="nc" id="L245">		String getUserEmail = sc.nextLine();</span>
+		
+<span class="nc" id="L247">		String sql = (&quot;SELECT * FROM customers WHERE email = ?&quot;);</span>
+		try{
+<span class="nc" id="L249">			PreparedStatement statement = conn.prepareStatement(sql);</span>
+
+<span class="nc" id="L251">			statement.setString(1, getUserEmail);</span>
+			
+<span class="nc" id="L253">			ResultSet rs = statement.executeQuery();</span>
+<span class="nc bnc" id="L254" title="All 2 branches missed.">			if(rs.next()) {</span>
+<span class="nc" id="L255">				int id = rs.getInt(&quot;customer_id&quot;);</span>
+<span class="nc" id="L256">				String name = rs.getString(&quot;customer_name&quot;);</span>
+<span class="nc" id="L257">				String email = rs.getString(&quot;email&quot;);</span>
+<span class="nc" id="L258">				String phone = rs.getString(&quot;phone&quot;);</span>
+				
+<span class="nc" id="L260">				System.out.println(&quot;Customer ID: &quot;+ id + &quot;|&quot; + &quot; Customer Name: &quot;+name+&quot;|&quot; + &quot;Email: &quot;+email + &quot;|&quot; + </span>
+				&quot;Phone Number: &quot;+ phone);
+<span class="nc" id="L262">			}else {</span>
+<span class="nc" id="L263">				System.out.println(&quot;Customer not found&quot;);</span>
+			}
+<span class="nc" id="L265">			rs.close();</span>
+<span class="nc" id="L266">			statement.close();</span>
+			
+			
+			
+<span class="nc" id="L270">		}catch(SQLException e) {</span>
+<span class="nc" id="L271">			System.out.println(e.getMessage());</span>
+<span class="nc" id="L272">		}		</span>
+<span class="nc" id="L273">	}</span>
+	
+	
+	public boolean depositMoney(Scanner sc, Connection conn) {
+
+<span class="nc" id="L278">	    System.out.println(&quot;Please enter your account number: &quot;);</span>
+<span class="nc" id="L279">	    long account_number = InputUtility.readLong(sc);</span>
+
+<span class="nc" id="L281">	    System.out.println(&quot;Please enter the deposit amount: &quot;);</span>
+<span class="nc" id="L282">	    BigDecimal deposit_amount = InputUtility.readBigDecimal(sc);</span>
+
+<span class="nc bnc" id="L284" title="All 2 branches missed.">	    while (deposit_amount.compareTo(BigDecimal.ZERO) &lt;= 0</span>
+<span class="nc bnc" id="L285" title="All 2 branches missed.">	            || deposit_amount.stripTrailingZeros().scale() &gt; 2) {</span>
+
+<span class="nc" id="L287">	        System.out.println(&quot;Please enter a valid deposit amount:&quot;);</span>
+<span class="nc" id="L288">	        deposit_amount = InputUtility.readBigDecimal(sc);</span>
+	    }
+
+<span class="nc" id="L291">	    String sql = &quot;SELECT * FROM accounts WHERE account_number = ? FOR UPDATE&quot;;</span>
+
+	    try {
+
+<span class="nc bnc" id="L295" title="All 2 branches missed.">	        if (!conn.getAutoCommit()) {</span>
+<span class="nc" id="L296">	            System.out.println(&quot;Another transaction is already active&quot;);</span>
+<span class="nc" id="L297">	            return false;</span>
+	        }
+
+	        // Disable auto-commit
+<span class="nc" id="L301">	        conn.setAutoCommit(false);</span>
+
+	        try {
+
+	            BigDecimal existingBalance;
+
+	            // Retrieve the account balance
+<span class="nc" id="L308">	            try (PreparedStatement statement = conn.prepareStatement(sql)) {</span>
+
+<span class="nc" id="L310">	                statement.setLong(1, account_number);</span>
+
+<span class="nc" id="L312">	                try (ResultSet rs = statement.executeQuery()) {</span>
+
+<span class="nc bnc" id="L314" title="All 2 branches missed.">	                    if (rs.next()) {</span>
+<span class="nc" id="L315">	                        existingBalance = rs.getBigDecimal(&quot;balance&quot;);</span>
+	                    } else {
+<span class="nc" id="L317">	                        throw new InvalidAccountException(&quot;Account not found&quot;);</span>
+	                    }
+	                }
+	            }
+
+	            // Calculate the updated balance
+<span class="nc" id="L323">	            existingBalance = existingBalance.add(deposit_amount);</span>
+
+	            // Update the account balance
+<span class="nc" id="L326">	            String sql2 = &quot;UPDATE accounts SET balance = ? WHERE account_number = ?&quot;;</span>
+
+<span class="nc" id="L328">	            try (PreparedStatement statement1 = conn.prepareStatement(sql2)) {</span>
+
+<span class="nc" id="L330">	                statement1.setBigDecimal(1, existingBalance);</span>
+<span class="nc" id="L331">	                statement1.setLong(2, account_number);</span>
+
+<span class="nc" id="L333">	                int rowsUpdate = statement1.executeUpdate();</span>
+
+<span class="nc bnc" id="L335" title="All 2 branches missed.">	                if (rowsUpdate != 1) {</span>
+<span class="nc" id="L336">	                    throw new SQLException(&quot;Unable to update balance&quot;);</span>
+	                }
+	            }
+
+	            // Record the deposit transaction
+<span class="nc" id="L341">	            String sql3 = &quot;INSERT INTO transactions &quot;</span>
+	                    + &quot;(account_number, transaction_type, amount, &quot;
+	                    + &quot;transaction_reference, transaction_date) &quot;
+	                    + &quot;VALUES (?, ?, ?, ?, ?)&quot;;
+
+<span class="nc" id="L346">	            try (PreparedStatement statement3 = conn.prepareStatement(sql3)) {</span>
+
+<span class="nc" id="L348">	                statement3.setLong(1, account_number);</span>
+<span class="nc" id="L349">	                statement3.setString(2, &quot;DEPOSIT&quot;);</span>
+<span class="nc" id="L350">	                statement3.setBigDecimal(3, deposit_amount);</span>
+<span class="nc" id="L351">	                statement3.setString(4, UUID.randomUUID().toString());</span>
+<span class="nc" id="L352">	                statement3.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));</span>
+
+<span class="nc" id="L354">	                int rows_inserted = statement3.executeUpdate();</span>
+
+<span class="nc bnc" id="L356" title="All 2 branches missed.">	                if (rows_inserted != 1) {</span>
+<span class="nc" id="L357">	                    throw new SQLException(&quot;Unable to report transaction&quot;);</span>
+	                }
+	            }
+
+	            // Commit both database operations
+<span class="nc" id="L362">	            conn.commit();</span>
+
+<span class="nc" id="L364">	            System.out.println(&quot;Successfully reported transaction!&quot;);</span>
+<span class="nc" id="L365">	            System.out.println(&quot;Deposit successful!&quot;);</span>
+<span class="nc" id="L366">	            System.out.println(&quot;Updated Balance: &quot; + existingBalance);</span>
+
+<span class="nc" id="L368">	        } catch (SQLException | InvalidAccountException e) {</span>
+
+	            // Undo the database changes
+<span class="nc" id="L371">	            conn.rollback();</span>
+
+<span class="nc" id="L373">	            System.out.println(e.getMessage());</span>
+<span class="nc" id="L374">	            System.out.println(&quot;Deposit failed&quot;);</span>
+
+<span class="nc" id="L376">	            conn.setAutoCommit(true);</span>
+
+<span class="nc" id="L378">	            return false;</span>
+<span class="nc" id="L379">	        }</span>
+
+	        // Restore auto-commit
+<span class="nc" id="L382">	        conn.setAutoCommit(true);</span>
+
+<span class="nc" id="L384">	        return true;</span>
+
+<span class="nc" id="L386">	    } catch (SQLException e) {</span>
+
+<span class="nc" id="L388">	        System.out.println(e.getMessage());</span>
+<span class="nc" id="L389">	        System.out.println(&quot;Database transaction or connection error&quot;);</span>
+<span class="nc" id="L390">	        System.out.println(&quot;Verify the deposit status before retrying&quot;);</span>
+
+	        try {
+<span class="nc" id="L393">	            conn.close();</span>
+<span class="nc" id="L394">	        } catch (SQLException ex) {</span>
+<span class="nc" id="L395">	            System.out.println(&quot;Unable to close database connection&quot;);</span>
+<span class="nc" id="L396">	        }</span>
+
+<span class="nc" id="L398">	        return false;</span>
+	    }
+	}
+	
+	@Override
+	public boolean withdrawMoney(Scanner sc, Connection conn) {
+
+<span class="nc" id="L405">	    System.out.println(&quot;Please enter your account number: &quot;);</span>
+<span class="nc" id="L406">	    long account_number = InputUtility.readLong(sc);</span>
+
+<span class="nc" id="L408">	    System.out.println(&quot;Please enter the withdrawal amount: &quot;);</span>
+<span class="nc" id="L409">	    BigDecimal withdrawal_amount = InputUtility.readBigDecimal(sc);</span>
+
+<span class="nc bnc" id="L411" title="All 2 branches missed.">	    while (withdrawal_amount.compareTo(BigDecimal.ZERO) &lt;= 0</span>
+<span class="nc bnc" id="L412" title="All 2 branches missed.">	            || withdrawal_amount.stripTrailingZeros().scale() &gt; 2) {</span>
+
+<span class="nc" id="L414">	        System.out.println(&quot;Please enter a valid withdrawal amount:&quot;);</span>
+<span class="nc" id="L415">	        withdrawal_amount = InputUtility.readBigDecimal(sc);</span>
+	    }
+
+<span class="nc" id="L418">	    String sql = &quot;SELECT * FROM accounts WHERE account_number = ? FOR UPDATE&quot;;</span>
+
+	    try {
+
+<span class="nc bnc" id="L422" title="All 2 branches missed.">	        if (!conn.getAutoCommit()) {</span>
+<span class="nc" id="L423">	            System.out.println(&quot;Another transaction is already active&quot;);</span>
+<span class="nc" id="L424">	            return false;</span>
+	        }
+
+	        // Disable auto-commit
+<span class="nc" id="L428">	        conn.setAutoCommit(false);</span>
+
+	        try {
+
+	            BigDecimal existingBalance;
+
+	            // Retrieve the account balance
+<span class="nc" id="L435">	            try (PreparedStatement statement = conn.prepareStatement(sql)) {</span>
+
+<span class="nc" id="L437">	                statement.setLong(1, account_number);</span>
+
+<span class="nc" id="L439">	                try (ResultSet rs = statement.executeQuery()) {</span>
+
+<span class="nc bnc" id="L441" title="All 2 branches missed.">	                    if (rs.next()) {</span>
+<span class="nc" id="L442">	                        existingBalance = rs.getBigDecimal(&quot;balance&quot;);</span>
+	                    } else {
+<span class="nc" id="L444">	                        throw new InvalidAccountException(&quot;Account not found&quot;);</span>
+	                    }
+	                }
+	            }
+
+	            // Check sufficient balance
+<span class="nc bnc" id="L450" title="All 2 branches missed.">	            if (withdrawal_amount.compareTo(existingBalance) &gt; 0) {</span>
+
+<span class="nc" id="L452">	                System.out.println(&quot;Available Balance: &quot; + existingBalance);</span>
+
+<span class="nc" id="L454">	                throw new InsufficientBalanceException(&quot;Insufficient balance&quot;);</span>
+	            }
+
+	            // Subtract the withdrawal amount
+<span class="nc" id="L458">	            existingBalance = existingBalance.subtract(withdrawal_amount);</span>
+
+	            // Update the account balance
+<span class="nc" id="L461">	            String sql2 = &quot;UPDATE accounts SET balance = ? WHERE account_number = ?&quot;;</span>
+
+<span class="nc" id="L463">	            try (PreparedStatement statement1 = conn.prepareStatement(sql2)) {</span>
+
+<span class="nc" id="L465">	                statement1.setBigDecimal(1, existingBalance);</span>
+<span class="nc" id="L466">	                statement1.setLong(2, account_number);</span>
+
+<span class="nc" id="L468">	                int rowsUpdate = statement1.executeUpdate();</span>
+
+<span class="nc bnc" id="L470" title="All 2 branches missed.">	                if (rowsUpdate != 1) {</span>
+<span class="nc" id="L471">	                    throw new SQLException(&quot;Unable to update balance&quot;);</span>
+	                }
+	            }
+
+	            // Record the withdrawal transaction
+<span class="nc" id="L476">	            String sql3 = &quot;INSERT INTO transactions &quot;</span>
+	                    + &quot;(account_number, transaction_type, amount, &quot;
+	                    + &quot;transaction_reference, transaction_date) &quot;
+	                    + &quot;VALUES (?, ?, ?, ?, ?)&quot;;
+
+<span class="nc" id="L481">	            try (PreparedStatement statement3 = conn.prepareStatement(sql3)) {</span>
+
+<span class="nc" id="L483">	                statement3.setLong(1, account_number);</span>
+<span class="nc" id="L484">	                statement3.setString(2, &quot;WITHDRAWAL&quot;);</span>
+<span class="nc" id="L485">	                statement3.setBigDecimal(3, withdrawal_amount);</span>
+<span class="nc" id="L486">	                statement3.setString(4, UUID.randomUUID().toString());</span>
+<span class="nc" id="L487">	                statement3.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));</span>
+
+<span class="nc" id="L489">	                int rows_inserted = statement3.executeUpdate();</span>
+
+<span class="nc bnc" id="L491" title="All 2 branches missed.">	                if (rows_inserted != 1) {</span>
+<span class="nc" id="L492">	                    throw new SQLException(&quot;Unable to report transaction&quot;);</span>
+	                }
+	            }
+
+	            // Commit both database operations
+<span class="nc" id="L497">	            conn.commit();</span>
+
+<span class="nc" id="L499">	            System.out.println(&quot;Successfully reported transaction!&quot;);</span>
+<span class="nc" id="L500">	            System.out.println(&quot;Withdrawal successful!&quot;);</span>
+<span class="nc" id="L501">	            System.out.println(&quot;Updated Balance: &quot; + existingBalance);</span>
+
+<span class="nc" id="L503">	        } catch (SQLException | InvalidAccountException | InsufficientBalanceException e) {</span>
+
+	            // Undo the database changes
+<span class="nc" id="L506">	            conn.rollback();</span>
+
+<span class="nc" id="L508">	            System.out.println(e.getMessage());</span>
+<span class="nc" id="L509">	            System.out.println(&quot;Withdrawal failed&quot;);</span>
+
+<span class="nc" id="L511">	            conn.setAutoCommit(true);</span>
+
+<span class="nc" id="L513">	            return false;</span>
+<span class="nc" id="L514">	        }</span>
+
+	        // Restore auto-commit
+<span class="nc" id="L517">	        conn.setAutoCommit(true);</span>
+
+<span class="nc" id="L519">	        return true;</span>
+
+<span class="nc" id="L521">	    } catch (SQLException e) {</span>
+
+<span class="nc" id="L523">	        System.out.println(e.getMessage());</span>
+<span class="nc" id="L524">	        System.out.println(&quot;Database transaction or connection error&quot;);</span>
+<span class="nc" id="L525">	        System.out.println(&quot;Verify the withdrawal status before retrying&quot;);</span>
+
+	        try {
+<span class="nc" id="L528">	            conn.close();</span>
+<span class="nc" id="L529">	        } catch (SQLException ex) {</span>
+<span class="nc" id="L530">	            System.out.println(&quot;Unable to close database connection&quot;);</span>
+<span class="nc" id="L531">	        }</span>
+
+<span class="nc" id="L533">	        return false;</span>
+	    }
+	}
+	
+	//retrieve info from MySQL
+	@Override
+	public void checkAccountBalance(Scanner sc, Connection conn) {
+<span class="nc" id="L540">	    System.out.println(&quot;Please enter your account number: &quot;);</span>
+<span class="nc" id="L541">	    long account_number = InputUtility.readLong(sc);</span>
+<span class="nc" id="L542">	    String sql = &quot;SELECT balance FROM accounts WHERE account_number = ?&quot;;</span>
+
+	    try {
+<span class="nc" id="L545">	        PreparedStatement statement = conn.prepareStatement(sql);</span>
+<span class="nc" id="L546">	        statement.setLong(1, account_number);</span>
+
+<span class="nc" id="L548">	        ResultSet rs = statement.executeQuery();</span>
+
+<span class="nc bnc" id="L550" title="All 2 branches missed.">	        if (rs.next()) {</span>
+<span class="nc" id="L551">	            BigDecimal balance = rs.getBigDecimal(&quot;balance&quot;);</span>
+<span class="nc" id="L552">	            System.out.println(&quot;Account Number: &quot; + account_number);</span>
+<span class="nc" id="L553">	            System.out.println(&quot;Available Balance: $&quot; + balance);</span>
+
+<span class="nc" id="L555">	        } else {</span>
+<span class="nc" id="L556">	            throw new InvalidAccountException(&quot;Account not found&quot;);</span>
+	        }
+
+<span class="nc" id="L559">	        rs.close();</span>
+<span class="nc" id="L560">	        statement.close();</span>
+
+<span class="nc" id="L562">	    } catch (SQLException | InvalidAccountException e) {</span>
+<span class="nc" id="L563">	        System.out.println(e.getMessage());</span>
+<span class="nc" id="L564">	        System.out.println(&quot;Unable to retrieve account balance&quot;);</span>
+<span class="nc" id="L565">	    }</span>
+<span class="nc" id="L566">	}</span>
+	
+	
+	
+	@Override
+	public boolean transferMoney(Scanner sc, Connection conn) {
+
+	    // Step 1: Accept account numbers
+<span class="nc" id="L574">	    System.out.println(&quot;Please enter sender account number:&quot;);</span>
+<span class="nc" id="L575">	    long sender_account = InputUtility.readLong(sc);</span>
+
+<span class="nc" id="L577">	    System.out.println(&quot;Please enter receiver account number:&quot;);</span>
+<span class="nc" id="L578">	    long receiver_account = InputUtility.readLong(sc);</span>
+
+<span class="nc bnc" id="L580" title="All 2 branches missed.">	    if (sender_account == receiver_account) {</span>
+<span class="nc" id="L581">	        System.out.println(&quot;Accounts cannot be the same&quot;);</span>
+<span class="nc" id="L582">	        return false;</span>
+	    }
+
+	    // Step 2: Accept and validate transfer amount
+<span class="nc" id="L586">	    System.out.println(&quot;Please enter the transfer amount:&quot;);</span>
+<span class="nc" id="L587">	    BigDecimal transfer_amount = InputUtility.readBigDecimal(sc);</span>
+
+<span class="nc bnc" id="L589" title="All 2 branches missed.">	    while (transfer_amount.compareTo(BigDecimal.ZERO) &lt;= 0)</span>
+	            {
+
+<span class="nc" id="L592">	        System.out.println(&quot;Please enter a valid transfer amount:&quot;);</span>
+<span class="nc" id="L593">	        transfer_amount = InputUtility.readBigDecimal(sc);</span>
+	    }
+
+	    // Step 3: Retrieve accounts
+<span class="nc" id="L597">	    String sql = &quot;SELECT * FROM accounts WHERE account_number = ? FOR UPDATE&quot;;</span>
+
+	    try {
+	        // Start a JDBC transaction
+<span class="nc bnc" id="L601" title="All 2 branches missed.">	        if (!conn.getAutoCommit()) {</span>
+<span class="nc" id="L602">	            System.out.println(&quot;Another transaction is already active&quot;);</span>
+<span class="nc" id="L603">	            return false;</span>
+	        }
+
+<span class="nc" id="L606">	        conn.setAutoCommit(false);</span>
+
+	        try {
+	            BigDecimal senderBalance;
+	            BigDecimal receiverBalance;
+
+<span class="nc" id="L612">	            try (PreparedStatement statement = conn.prepareStatement(sql)) {</span>
+
+	                // Retrieve first account
+	                //statement.setLong(1, Math.min(sender_account, receiver_account));
+<span class="nc" id="L616">	            	statement.setLong(1, sender_account);</span>
+
+<span class="nc" id="L618">	                try (ResultSet rs = statement.executeQuery()) {</span>
+<span class="nc bnc" id="L619" title="All 2 branches missed.">	                    if (!rs.next()) {</span>
+<span class="nc" id="L620">	                        throw new InvalidAccountException(&quot;Account not found&quot;);</span>
+	                    }
+<span class="nc" id="L622">	                    senderBalance = rs.getBigDecimal(&quot;balance&quot;);</span>
+	                }
+
+	                // Retrieve second account
+<span class="nc" id="L626">	                statement.setLong(1, receiver_account);</span>
+<span class="nc" id="L627">	                try (ResultSet rs = statement.executeQuery()) {</span>
+<span class="nc bnc" id="L628" title="All 2 branches missed.">	                    if (!rs.next()) {</span>
+<span class="nc" id="L629">	                        throw new InvalidAccountException(&quot;Account not found&quot;);</span>
+	                    }
+<span class="nc" id="L631">	                    receiverBalance = rs.getBigDecimal(&quot;balance&quot;);</span>
+	                }
+	            }
+	            // Step 4: Check sufficient balance
+<span class="nc bnc" id="L635" title="All 2 branches missed.">	            if (transfer_amount.compareTo(senderBalance) &gt; 0) {</span>
+<span class="nc" id="L636">	                throw new InsufficientBalanceException(&quot;Insufficient balance&quot;);</span>
+	            }
+
+	            // Step 5: Calculate new balances
+<span class="nc" id="L640">	            senderBalance = senderBalance.subtract(transfer_amount);</span>
+<span class="nc" id="L641">	            receiverBalance = receiverBalance.add(transfer_amount);</span>
+
+	            // Step 6: Update both accounts
+<span class="nc" id="L644">	            String sql2 = &quot;UPDATE accounts SET balance = ? WHERE account_number = ?&quot;;</span>
+
+<span class="nc" id="L646">	            try (PreparedStatement statement2 = conn.prepareStatement(sql2)) {</span>
+
+	                // Update sender
+<span class="nc" id="L649">	                statement2.setBigDecimal(1, senderBalance);</span>
+<span class="nc" id="L650">	                statement2.setLong(2, sender_account);</span>
+
+<span class="nc bnc" id="L652" title="All 2 branches missed.">	                if (statement2.executeUpdate() != 1) {</span>
+<span class="nc" id="L653">	                    throw new SQLException(&quot;Sender update failed&quot;);</span>
+	                }
+
+	                // Update receiver
+<span class="nc" id="L657">	                statement2.setBigDecimal(1, receiverBalance);</span>
+<span class="nc" id="L658">	                statement2.setLong(2, receiver_account);</span>
+
+<span class="nc bnc" id="L660" title="All 2 branches missed.">	                if (statement2.executeUpdate() != 1) {</span>
+<span class="nc" id="L661">	                    throw new SQLException(&quot;Receiver update failed&quot;);</span>
+	                }
+	            }
+
+	            // Step 7: Generate a common transaction reference
+<span class="nc" id="L666">	            String reference = UUID.randomUUID().toString();</span>
+
+<span class="nc" id="L668">	            Timestamp date = Timestamp.valueOf(LocalDateTime.now());</span>
+
+	            // Step 8: Insert transaction records
+<span class="nc" id="L671">	            String sql3 = &quot;INSERT INTO transactions &quot;</span>
+	                    + &quot;(account_number, transaction_type, amount, &quot;
+	                    + &quot;transaction_reference, transaction_date) &quot;
+	                    + &quot;VALUES (?, ?, ?, ?, ?)&quot;;
+
+<span class="nc" id="L676">	            try (PreparedStatement statement3 = conn.prepareStatement(sql3)) {</span>
+
+	                // Sender transaction
+<span class="nc" id="L679">	                statement3.setLong(1, sender_account);</span>
+<span class="nc" id="L680">	                statement3.setString(2, &quot;TRANSFER&quot;);</span>
+<span class="nc" id="L681">	                statement3.setBigDecimal(3, transfer_amount.negate());</span>
+<span class="nc" id="L682">	                statement3.setString(4, reference);</span>
+<span class="nc" id="L683">	                statement3.setTimestamp(5, date);</span>
+
+<span class="nc bnc" id="L685" title="All 2 branches missed.">	                if (statement3.executeUpdate() != 1) {</span>
+<span class="nc" id="L686">	                    throw new SQLException(&quot;Sender transaction failed&quot;);</span>
+	                }
+
+	                // Receiver transaction
+<span class="nc" id="L690">	                statement3.setLong(1, receiver_account);</span>
+<span class="nc" id="L691">	                statement3.setString(2, &quot;TRANSFER&quot;);</span>
+<span class="nc" id="L692">	                statement3.setBigDecimal(3, transfer_amount);</span>
+<span class="nc" id="L693">	                statement3.setString(4, reference);</span>
+<span class="nc" id="L694">	                statement3.setTimestamp(5, date);</span>
+
+<span class="nc bnc" id="L696" title="All 2 branches missed.">	                if (statement3.executeUpdate() != 1) {</span>
+<span class="nc" id="L697">	                    throw new SQLException(&quot;Receiver transaction failed&quot;);</span>
+	                }
+	            }
+
+	            // Step 9: Save all changes
+<span class="nc" id="L702">	            conn.commit();</span>
+
+<span class="nc" id="L704">	            System.out.println(&quot;Transfer successful!&quot;);</span>
+<span class="nc" id="L705">	            System.out.println(&quot;Transfer Amount: $&quot; + transfer_amount);</span>
+<span class="nc" id="L706">	            System.out.println(&quot;Sender Balance: $&quot; + senderBalance);</span>
+<span class="nc" id="L707">	            System.out.println(&quot;Receiver Balance: $&quot; + receiverBalance);</span>
+<span class="nc" id="L708">	            System.out.println(&quot;Transaction Reference: &quot; + reference);</span>
+
+<span class="nc" id="L710">	        } catch (SQLException | InvalidAccountException| InsufficientBalanceException e) {</span>
+
+	            // Undo all changes if something fails
+<span class="nc" id="L713">	            conn.rollback();</span>
+
+<span class="nc" id="L715">	            System.out.println(e.getMessage());</span>
+<span class="nc" id="L716">	            System.out.println(&quot;Transfer failed&quot;);</span>
+
+<span class="nc" id="L718">	            conn.setAutoCommit(true);</span>
+<span class="nc" id="L719">	            return false;</span>
+<span class="nc" id="L720">	        }</span>
+<span class="nc" id="L721">	        conn.setAutoCommit(true);</span>
+<span class="nc" id="L722">	        return true;</span>
+
+<span class="nc" id="L724">	    } catch (SQLException e) {</span>
+<span class="nc" id="L725">	        System.out.println(e.getMessage());</span>
+<span class="nc" id="L726">	        System.out.println(&quot;Database transaction or connection error&quot;);</span>
+<span class="nc" id="L727">	        System.out.println(&quot;Verify the transfer status before retrying&quot;);</span>
+	        //closing the database connection
+	        try {
+<span class="nc" id="L730">	            conn.close();</span>
+<span class="nc" id="L731">	        } catch (SQLException ex) {</span>
+<span class="nc" id="L732">	            System.out.println(ex.getMessage());</span>
+<span class="nc" id="L733">	        }</span>
+
+<span class="nc" id="L735">	        return false;</span>
+	    }
+	}
+	
+	/*
+	 * 	- JDBC: Retrieve transactions from MySQL.
+		- Objects: Convert each database record into a Transaction object.
+		- Collections: Store the objects in an ArrayList&lt;Transaction&gt;.
+		- Lambda expressions: Filter transactions by type.
+		- Stream API: Calculate total deposits, withdrawals, and transfers.
+	 */
+
+	public void viewTransactionHistory(Scanner sc, Connection conn) {
+<span class="nc" id="L748">	    System.out.println(&quot;Please enter your account number:&quot;);</span>
+<span class="nc" id="L749">	    long account_number = InputUtility.readLong(sc);</span>
+
+<span class="nc" id="L751">	    List&lt;Transaction&gt; transactions = new ArrayList&lt;&gt;();</span>
+
+<span class="nc" id="L753">	    String sql = &quot;SELECT t.* FROM transactions t &quot;</span>
+	               + &quot;INNER JOIN accounts a &quot;
+	               + &quot;ON t.account_number = a.account_number &quot;
+	               + &quot;WHERE a.account_number = ? &quot;
+	               + &quot;ORDER BY t.transaction_date DESC&quot;;
+
+	    try {
+<span class="nc" id="L760">	        PreparedStatement statement = conn.prepareStatement(sql);</span>
+<span class="nc" id="L761">	        statement.setLong(1, account_number);</span>
+
+<span class="nc" id="L763">	        ResultSet rs = statement.executeQuery();</span>
+
+<span class="nc bnc" id="L765" title="All 2 branches missed.">	        while (rs.next()) {</span>
+
+<span class="nc" id="L767">	            int transaction_id = rs.getInt(&quot;transaction_id&quot;);</span>
+
+<span class="nc" id="L769">	            long acc_number = rs.getLong(&quot;account_number&quot;);</span>
+
+<span class="nc" id="L771">	            String transaction_type = rs.getString(&quot;transaction_type&quot;);</span>
+
+<span class="nc" id="L773">	            BigDecimal amount = rs.getBigDecimal(&quot;amount&quot;);</span>
+
+<span class="nc" id="L775">	            String reference = rs.getString(&quot;transaction_reference&quot;);</span>
+
+<span class="nc" id="L777">	            String date = rs.getString(&quot;transaction_date&quot;);</span>
+
+	            // Create a Transaction object
+<span class="nc" id="L780">	            Transaction t = new Transaction(</span>
+	                    transaction_id,
+	                    acc_number,
+	                    transaction_type,
+	                    amount,
+	                    reference,
+	                    date
+	            );
+
+	            // Add the object to the collection
+<span class="nc" id="L790">	            transactions.add(t);</span>
+<span class="nc" id="L791">	        }</span>
+
+<span class="nc" id="L793">	        rs.close();</span>
+<span class="nc" id="L794">	        statement.close();</span>
+
+<span class="nc bnc" id="L796" title="All 2 branches missed.">	        if (transactions.isEmpty()) {</span>
+<span class="nc" id="L797">	            System.out.println(&quot;No transactions found&quot;);</span>
+<span class="nc" id="L798">	            return;</span>
+	        }
+	        
+	        //transaction filtering using Stream API 
+	        //Adding a filtering menu
+<span class="nc" id="L803">	        System.out.println(&quot;\nSelect Transaction Type:&quot;);</span>
+<span class="nc" id="L804">	        System.out.println(&quot;1. All Transactions&quot;);</span>
+<span class="nc" id="L805">	        System.out.println(&quot;2. Deposits&quot;);</span>
+<span class="nc" id="L806">	        System.out.println(&quot;3. Withdrawals&quot;);</span>
+<span class="nc" id="L807">	        System.out.println(&quot;4. Transfers&quot;);</span>
+
+<span class="nc" id="L809">	        System.out.print(&quot;Enter your choice: &quot;);</span>
+<span class="nc" id="L810">	        int filterChoice = InputUtility.readInt(sc);</span>
+
+<span class="nc bnc" id="L812" title="All 4 branches missed.">	        while (filterChoice &lt; 1 || filterChoice &gt; 4) {</span>
+<span class="nc" id="L813">	            System.out.println(&quot;Invalid choice. Please enter 1-4:&quot;);</span>
+<span class="nc" id="L814">	            filterChoice = InputUtility.readInt(sc);</span>
+	        }	        
+<span class="nc" id="L816">	        List&lt;Transaction&gt; filteredTransactions = transactions;</span>
+
+<span class="nc bnc" id="L818" title="All 5 branches missed.">	        switch (filterChoice) {</span>
+	            case 1:
+<span class="nc" id="L820">	                break;</span>
+	            case 2:
+<span class="nc" id="L822">	                filteredTransactions = transactions.stream()</span>
+<span class="nc" id="L823">	                        .filter(t -&gt; t.getTransaction_type().equals(&quot;DEPOSIT&quot;))</span>
+<span class="nc" id="L824">	                        .collect(Collectors.toList());</span>
+<span class="nc" id="L825">	                break;</span>
+	            case 3:
+<span class="nc" id="L827">	                filteredTransactions = transactions.stream()</span>
+<span class="nc" id="L828">	                        .filter(t -&gt; t.getTransaction_type().equals(&quot;WITHDRAWAL&quot;))</span>
+<span class="nc" id="L829">	                        .collect(Collectors.toList());</span>
+<span class="nc" id="L830">	                break;</span>
+	            case 4:
+<span class="nc" id="L832">	                filteredTransactions = transactions.stream()</span>
+<span class="nc" id="L833">	                        .filter(t -&gt; t.getTransaction_type().equals(&quot;TRANSFER&quot;))</span>
+<span class="nc" id="L834">	                        .collect(Collectors.toList());</span>
+	                break;
+	        }
+
+	        /*System.out.println(&quot;========== TRANSACTION HISTORY ==========&quot;);
+	        System.out.printf(
+	        	    &quot;%-6s %-12s %-12s %12s %-38s %-20s%n&quot;,
+	        	    &quot;ID&quot;, &quot;Account&quot;, &quot;Type&quot;, &quot;Amount&quot;, &quot;Reference&quot;, &quot;Date&quot;
+	        	);
+
+	        for (Transaction t : transactions) {
+	            System.out.println(t);
+	        }*/
+	        
+<span class="nc" id="L848">	        System.out.println(&quot;\n========== TRANSACTION HISTORY ==========&quot;);</span>
+<span class="nc" id="L849">	        System.out.println(&quot;--------------------------------------------------------------------------------------------------------------&quot;);</span>
+<span class="nc" id="L850">	        System.out.printf(</span>
+	            &quot;%-6s %-12s %-12s %12s   %-38s %-20s%n&quot;,
+	            &quot;ID&quot;, &quot;Account&quot;, &quot;Type&quot;, &quot;Amount&quot;, &quot;Reference&quot;, &quot;Date&quot;
+	        );
+<span class="nc" id="L854">	        System.out.println(&quot;--------------------------------------------------------------------------------------------------------------&quot;);</span>
+
+	        /*for (Transaction t : transactions) {
+	            System.out.println(t);
+	        }*/
+	        
+	        /*transactions.stream()
+            .forEach(t -&gt; System.out.println(t));*/
+	        
+	        /*filteredTransactions.stream()
+	        .forEach(t -&gt; System.out.println(t));*/
+	        
+<span class="nc bnc" id="L866" title="All 2 branches missed.">	        if (filteredTransactions.isEmpty()) {</span>
+<span class="nc" id="L867">	            System.out.println(&quot;No transactions found for the selected type.&quot;);</span>
+	        } else {
+<span class="nc" id="L869">	            filteredTransactions.stream()</span>
+<span class="nc" id="L870">	                    .forEach(t -&gt; System.out.println(t));</span>
+	        }
+
+<span class="nc" id="L873">	        System.out.println(&quot;--------------------------------------------------------------------------------------------------------------&quot;);</span>
+	       
+<span class="nc" id="L875">	        BigDecimal totalDeposits = transactions.stream()</span>
+<span class="nc" id="L876">	                .filter(t -&gt; t.getTransaction_type().equals(&quot;DEPOSIT&quot;))</span>
+<span class="nc" id="L877">	                .map(t -&gt; t.getAmount())</span>
+<span class="nc" id="L878">	                .reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+
+	        //System.out.println(&quot;Total Deposits: $&quot; + totalDeposits);
+	        
+	        //transaction summary calculations using Stream API.
+	        
+	        //calculating total withdrawals
+<span class="nc" id="L885">	        BigDecimal totalWithdrawals = transactions.stream()</span>
+<span class="nc" id="L886">	                .filter(t -&gt; t.getTransaction_type().equals(&quot;WITHDRAWAL&quot;))</span>
+<span class="nc" id="L887">	                .map(t -&gt; t.getAmount())</span>
+<span class="nc" id="L888">	                .reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+	        
+	        //calculating incoming transfers
+<span class="nc" id="L891">	        BigDecimal totalTransferIn = transactions.stream()</span>
+<span class="nc" id="L892">	                .filter(t -&gt; t.getTransaction_type().equals(&quot;TRANSFER&quot;))</span>
+<span class="nc bnc" id="L893" title="All 2 branches missed.">	                .filter(t -&gt; t.getAmount().compareTo(BigDecimal.ZERO) &gt; 0)</span>
+<span class="nc" id="L894">	                .map(t -&gt; t.getAmount())</span>
+<span class="nc" id="L895">	                .reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+	       
+	        //calculating outgoing transfers
+<span class="nc" id="L898">	        BigDecimal totalTransferOut = transactions.stream()</span>
+<span class="nc" id="L899">	                .filter(t -&gt; t.getTransaction_type().equals(&quot;TRANSFER&quot;))</span>
+<span class="nc bnc" id="L900" title="All 2 branches missed.">	                .filter(t -&gt; t.getAmount().compareTo(BigDecimal.ZERO) &lt; 0)</span>
+<span class="nc" id="L901">	                .map(t -&gt; t.getAmount().abs())</span>
+<span class="nc" id="L902">	                .reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+	        
+	        //count transactions
+<span class="nc" id="L905">	        long totalTransactions = transactions.stream().count();</span>
+	        
+<span class="nc" id="L907">	        System.out.println(&quot;\n========== TRANSACTION SUMMARY (ALL TYPES) ==========&quot;);</span>
+
+<span class="nc" id="L909">	        System.out.println(&quot;Total Transactions : &quot; + totalTransactions);</span>
+
+<span class="nc" id="L911">	        System.out.printf(&quot;Total Deposits     : $%.2f%n&quot;, totalDeposits);</span>
+
+<span class="nc" id="L913">	        System.out.printf(&quot;Total Withdrawals  : $%.2f%n&quot;, totalWithdrawals);</span>
+
+<span class="nc" id="L915">	        System.out.printf(&quot;Total Transfer In  : $%.2f%n&quot;, totalTransferIn);</span>
+
+<span class="nc" id="L917">	        System.out.printf(&quot;Total Transfer Out : $%.2f%n&quot;, totalTransferOut);</span>
+
+<span class="nc" id="L919">	        System.out.println(&quot;=========================================&quot;);</span>
+	        
+
+<span class="nc" id="L922">	    } catch (SQLException e) {</span>
+<span class="nc" id="L923">	        System.out.println(e.getMessage());</span>
+<span class="nc" id="L924">	        System.out.println(&quot;Unable to retrieve transaction history&quot;);</span>
+<span class="nc" id="L925">	    }</span>
+<span class="nc" id="L926">	}</span>
+	
+	
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

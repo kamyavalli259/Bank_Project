@@ -1,0 +1,13 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+BankingManagementSystemMaven,com.banking.utility,InputUtility,164,0,18,0,61,0,17,0,8,0
+BankingManagementSystemMaven,com.banking,Main,194,0,14,0,71,0,14,0,3,0
+BankingManagementSystemMaven,com.banking,BankOperations,3,0,0,0,1,0,1,0,1,0
+BankingManagementSystemMaven,com.banking.database,DBConnection,15,0,0,0,5,0,3,0,3,0
+BankingManagementSystemMaven,com.banking.exception,InsufficientBalanceException,4,0,0,0,2,0,1,0,1,0
+BankingManagementSystemMaven,com.banking.exception,InvalidAccountException,4,0,0,0,2,0,1,0,1,0
+BankingManagementSystemMaven,com.banking.model,Customer,15,31,0,0,7,11,4,5,4,5
+BankingManagementSystemMaven,com.banking.model,Account,2,53,0,0,1,22,1,12,1,12
+BankingManagementSystemMaven,com.banking.model,SavingsAccount,12,0,0,0,3,0,2,0,2,0
+BankingManagementSystemMaven,com.banking.model,Transaction,70,27,0,0,17,10,10,3,10,3
+BankingManagementSystemMaven,com.banking.model,CurrentAccount,9,0,0,0,3,0,2,0,2,0
+BankingManagementSystemMaven,com.banking.operations,BankingOperations,1637,0,89,0,433,0,69,0,23,0

@@ -27,3 +27,59 @@
 2026-12-11 21:39:23,914 INFO [main] c.b.Main [Main.java:46] - Database connection successful
 2026-12-11 21:46:36,773 INFO [main] c.b.Main [Main.java:113] - Banking Management System exited
 2026-12-11 21:46:36,786 INFO [main] c.b.Main [Main.java:127] - Database connection closed
+2026-12-12 19:04:35,367 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-12 19:04:35,753 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-12 19:04:39,140 INFO [main] c.b.Main [Main.java:113] - Banking Management System exited
+2026-12-12 19:04:39,147 INFO [main] c.b.Main [Main.java:127] - Database connection closed
+2026-12-13 18:20:26,942 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:20:27,255 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:21:32,232 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:21:32,468 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:34:09,756 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:34:10,036 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:34:50,122 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:34:50,360 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:38:59,115 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:38:59,351 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:39:07,220 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:39:07,452 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:44:44,100 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:44:44,337 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:52:19,398 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:52:19,704 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 18:54:01,860 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 18:54:02,097 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 19:15:46,833 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 19:15:47,125 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 19:29:21,774 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 19:29:22,016 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 19:29:28,501 INFO [main] c.b.o.BankingOperations [BankingOperations.java:252] - Customer details retrieval started
+2026-12-13 19:29:32,908 INFO [main] c.b.o.BankingOperations [BankingOperations.java:271] - Customer found successfully
+2026-12-13 19:30:05,727 INFO [main] c.b.o.BankingOperations [BankingOperations.java:340] - Deposit operation started
+2026-12-13 19:30:17,221 INFO [main] c.b.o.BankingOperations [BankingOperations.java:427] - Deposit completed successfully
+2026-12-13 19:30:24,034 INFO [main] c.b.o.BankingOperations [BankingOperations.java:470] - Withdrawal operation started
+2026-12-13 19:30:37,329 INFO [main] c.b.o.BankingOperations [BankingOperations.java:587] - Withdrawal completed successfully
+2026-12-13 19:30:48,831 INFO [main] c.b.o.BankingOperations [BankingOperations.java:631] - Balance inquiry started
+2026-12-13 19:30:50,535 INFO [main] c.b.o.BankingOperations [BankingOperations.java:643] - Account balance retrieved successfully
+2026-12-13 19:30:56,777 INFO [main] c.b.o.BankingOperations [BankingOperations.java:667] - Transfer operation started
+2026-12-13 19:31:00,973 INFO [main] c.b.o.BankingOperations [BankingOperations.java:819] - Transfer completed successfully
+2026-12-13 19:31:08,298 INFO [main] c.b.Main [Main.java:113] - Banking Management System exited
+2026-12-13 19:31:08,305 INFO [main] c.b.Main [Main.java:127] - Database connection closed
+2026-12-13 19:31:41,532 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 19:31:41,770 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 19:32:04,603 INFO [main] c.b.o.BankingOperations [BankingOperations.java:470] - Withdrawal operation started
+2026-12-13 19:32:16,909 WARN [main] c.b.o.BankingOperations [BankingOperations.java:597] - Withdrawal failed. Transaction rolled back
+2026-12-13 19:32:27,277 INFO [main] c.b.o.BankingOperations [BankingOperations.java:875] - Transaction history retrieval started
+2026-12-13 19:33:10,245 INFO [main] c.b.o.BankingOperations [BankingOperations.java:39] - Customer creation started
+2026-12-13 19:33:29,975 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 19:33:30,213 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 19:33:39,029 INFO [main] c.b.o.BankingOperations [BankingOperations.java:875] - Transaction history retrieval started
+2026-12-13 19:35:17,824 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 19:35:18,060 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 19:35:20,767 INFO [main] c.b.o.BankingOperations [BankingOperations.java:875] - Transaction history retrieval started
+2026-12-13 19:36:03,340 INFO [main] c.b.Main [Main.java:23] - Banking Management System started
+2026-12-13 19:36:03,577 INFO [main] c.b.Main [Main.java:46] - Database connection successful
+2026-12-13 19:36:05,499 INFO [main] c.b.o.BankingOperations [BankingOperations.java:875] - Transaction history retrieval started
+2026-12-13 19:36:20,472 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1044] - Transaction history displayed successfully
+2026-12-13 19:43:52,754 INFO [main] c.b.Main [Main.java:113] - Banking Management System exited
+2026-12-13 19:43:52,769 INFO [main] c.b.Main [Main.java:127] - Database connection closed

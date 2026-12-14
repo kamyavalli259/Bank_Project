@@ -68,6 +68,11 @@ public class Account {
 		created_date = date;
 	}
 	
+	//Default minimum balance
+	public BigDecimal getMinimumBalance() {
+		return BigDecimal.ZERO;
+	}
+	
 	
 	
 	

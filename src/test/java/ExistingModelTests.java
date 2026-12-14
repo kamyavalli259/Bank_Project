@@ -12,7 +12,10 @@ import com.banking.model.Account;
 import com.banking.model.Customer;
 import com.banking.model.Transaction;
 
-public class AllMethodsTest {
+import com.banking.model.SavingsAccount;
+import com.banking.model.CurrentAccount;
+
+public class ExistingModelTests {
 
     private Account account;
 
@@ -227,4 +230,139 @@ public class AllMethodsTest {
 
         return transactions;
     }
+    
+    
+    @Test
+    public void testSavingsAccountCreation() {
+        Account savings = new SavingsAccount(
+                101,
+                new BigDecimal("500.00"),
+                "2026-12-13"
+        );
+
+        assertEquals("Savings", savings.getAccountType());
+        assertEquals(new BigDecimal("500.00"), savings.getBalance());
+        assertEquals(101, savings.getCustomerId());
+    }
+    
+    //Test savings account minimum balance
+    @Test
+    public void testSavingsMinimumBalance() {
+        Account savings = new SavingsAccount(
+                101,
+                new BigDecimal("500.00"),
+                "2026-12-13"
+        );
+
+        assertEquals(new BigDecimal("100.00"),
+                savings.getMinimumBalance());
+    }
+    
+    
+    //Test current account creation
+    @Test
+    public void testCurrentAccountCreation() {
+        Account current = new CurrentAccount(
+                102,
+                new BigDecimal("200.00"),
+                "2026-12-13"
+        );
+
+        assertEquals("Current", current.getAccountType());
+        assertEquals(new BigDecimal("200.00"), current.getBalance());
+        assertEquals(102, current.getCustomerId());
+    }
+    
+    //test current account minimum balance
+    @Test
+    public void testCurrentMinimumBalance() {
+        Account current = new CurrentAccount(
+                102,
+                BigDecimal.ZERO,
+                "2026-12-13"
+        );
+
+        assertEquals(BigDecimal.ZERO, current.getMinimumBalance());
+    }
+    
+    
+    //test the parent account minimum balance
+    @Test
+    public void testDefaultMinimumBalance() {
+        assertEquals(BigDecimal.ZERO, account.getMinimumBalance());
+    }
+    
+    //test customer setters
+    @Test
+    public void testCustomerSetters() {
+        Customer customer = new Customer(
+                "John Doe",
+                "john@example.com",
+                "9876543210"
+        );
+
+        customer.setCustomer_name("Mary Doe");
+        customer.setEmail("mary@example.com");
+        customer.setPhone("1234567890");
+
+        assertEquals("Mary Doe", customer.getCustomer_name());
+        assertEquals("mary@example.com", customer.getEmail());
+        assertEquals("1234567890", customer.getPhone());
+    }
+    
+    //test transaction getters
+    @Test
+    public void testTransactionGetters() {
+        Transaction transaction = new Transaction(
+                1,
+                5001L,
+                "DEPOSIT",
+                new BigDecimal("500.00"),
+                "deposit-ref",
+                "2026-12-11 10:00:00"
+        );
+
+        assertEquals(1, transaction.getTransactionID());
+        assertEquals(5001L, transaction.getAccount_number());
+        assertEquals("DEPOSIT", transaction.getTransaction_type());
+        assertEquals(new BigDecimal("500.00"), transaction.getAmount());
+        assertEquals("deposit-ref", transaction.getTransaction_reference());
+        assertEquals("2026-12-11 10:00:00",
+                transaction.getTransaction_date());
+    }
+    
+    
+    //test transaction setters
+    @Test
+    public void testTransactionSetters() {
+        Transaction transaction = createTransactions().get(0);
+
+        transaction.setAccount_number(6001L);
+        transaction.setTransaction_type("WITHDRAWAL");
+        transaction.setAmount(new BigDecimal("200.00"));
+        transaction.setTransaction_reference("new-ref");
+        transaction.setTransaction_date("2026-12-13 10:00:00");
+
+        assertEquals(6001L, transaction.getAccount_number());
+        assertEquals("WITHDRAWAL", transaction.getTransaction_type());
+        assertEquals(new BigDecimal("200.00"), transaction.getAmount());
+        assertEquals("new-ref", transaction.getTransaction_reference());
+        assertEquals("2026-12-13 10:00:00",
+                transaction.getTransaction_date());
+    }
+    
+    //test transaction toString()
+    @Test
+    public void testTransactionToString() {
+        Transaction transaction = createTransactions().get(0);
+
+        String result = transaction.toString();
+
+        assertTrue(result.contains("5001"));
+        assertTrue(result.contains("DEPOSIT"));
+        assertTrue(result.contains("500.00"));
+        assertTrue(result.contains("deposit-ref"));
+        assertTrue(result.contains("2026-12-11"));
+    }
+    
 }
