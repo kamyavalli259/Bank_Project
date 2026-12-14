@@ -1,15 +1,13 @@
 package com.banking.model;
 
 public class Customer {
-	static int customer_count = 0;
+	
 	private int customer_id;
 	private String customer_name;
 	private String email;
 	private String phone;
 	
 	public Customer(String customer_name,String email, String phone ) {
-		customer_id = customer_count;
-		customer_count++;
 		this.customer_name = customer_name;
 		this.email = email;
 		this.phone = phone;
@@ -43,7 +41,7 @@ public class Customer {
 		this.phone = phone;
 	}
 	
-
-	
-
+	public void setCustomerId(int customerId) {
+	    this.customer_id = customerId;
+	}
 }

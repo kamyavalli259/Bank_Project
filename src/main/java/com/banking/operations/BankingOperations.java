@@ -30,76 +30,56 @@ import org.slf4j.LoggerFactory;
 
 public class BankingOperations extends BankOperations {
 	
-	    private static final Logger logger =
-	            LoggerFactory.getLogger(BankingOperations.class);
+	private static final Logger logger = LoggerFactory.getLogger(BankingOperations.class);
 	
-	
-	//creating a customer and returning it
+	// Creates a customer and assigns the database-generated customer ID
+	@Override
 	public Customer createCustomer(Scanner sc, Connection conn) {
-		 logger.info("Customer creation started");
-		//sc = new Scanner(System.in);
-		
-		System.out.println("Please enter your name: ");
-		String name = InputUtility.readName(sc);
-		//checking for empty names and names exceeding the limit in the database
-		/*while (name.isEmpty() || name.length() > 100) {
-		    System.out.println("Invalid name. Please enter your name again:");
-		    name = InputUtility.readName(sc);
-		}*/
+	    logger.info("Customer creation started");
 
-		System.out.println("Please enter your email: ");
-		String email = InputUtility.readEmail(sc);
-		
-		//validate the email input
-		/*while (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
-		        || email.length() > 100) {
-		    System.out.println("Invalid email. Please enter a valid email:");
-		    email = sc.nextLine().trim();
-		}*/
-		
-		System.out.println("Please enter your phone number: ");
-		String phone_number = InputUtility.readPhoneNumber(sc);
-		
-		//assuming 10 digit phone number without spaces, hyphens, or country codes
-		/*while (!phone_number.matches("[0-9]{10}")) {
-		    System.out.println("Invalid phone number. Please enter 10 digits:");
-		    phone_number = sc.nextLine().trim();
-		}*/
-		
-		Customer c = new Customer(name, email, phone_number);
-		
-		String sql = "INSERT INTO customers (customer_name, email, phone) VALUES(?, ?, ?)";
-		
-		//prepared statement
-		try {
-			PreparedStatement statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-			
-			statement.setString(1, ""+c.getCustomer_name());
-			statement.setString(2, ""+c.getEmail());
-			statement.setString(3, ""+c.getPhone());
-			
-			
-			statement.executeUpdate();
-			
-			ResultSet rs = statement.getGeneratedKeys();
-			int customer_id = -1;
-			if(rs.next()){
-				//get the first id
-				customer_id = rs.getInt(1);
-				System.out.println("Your customer ID is: "+ customer_id);			
-			}			
-			statement.close();
-		} catch (SQLException e) {
-		    logger.error("Customer creation failed", e);
+	    System.out.println("Please enter your name: ");
+	    String name = InputUtility.readName(sc);
 
-			System.out.println(e.getMessage());
-			System.out.println("Could not add customer to database");
-			return null; 
-		}
-		//sc.close();
-		logger.info("Customer created successfully");
-		System.out.println("Customer created Successfully");
-		return c;
+	    System.out.println("Please enter your email: ");
+	    String email = InputUtility.readEmail(sc);
+
+	    System.out.println("Please enter your phone number: ");
+	    String phoneNumber = InputUtility.readPhoneNumber(sc);
+
+	    Customer c = new Customer(name, email, phoneNumber);
+
+	    String sql = "INSERT INTO customers (customer_name, email, phone) VALUES (?, ?, ?)";
+
+	    // Insert the customer into the database
+	    try (PreparedStatement statement = conn.prepareStatement(
+	            sql, Statement.RETURN_GENERATED_KEYS)) {
+
+	        statement.setString(1, c.getCustomer_name());
+	        statement.setString(2, c.getEmail());
+	        statement.setString(3, c.getPhone());
+	        // Verify that exactly one customer was inserted
+	        if (statement.executeUpdate() != 1) {
+	            throw new SQLException("Customer insert did not affect one row");
+	        }
+	        // Retrieve and assign the database-generated customer ID
+	        try (ResultSet rs = statement.getGeneratedKeys()) {
+	            if (!rs.next()) {
+	                throw new SQLException("Customer ID was not generated");
+	            }
+	            int customerId = rs.getInt(1);
+	            c.setCustomerId(customerId);
+	            System.out.println("Your customer ID is: " + customerId);
+	        }
+	    } catch (SQLException e) {
+	        logger.error("Customer creation failed", e);
+	        System.out.println(e.getMessage());
+	        System.out.println("Could not add customer to database");
+	        return null;
+	    }
+
+	    logger.info("Customer created successfully");
+	    System.out.println("Customer created Successfully");
+	    return c;
 	}
 	
 	public Account createBankAccount(Scanner sc, Connection conn) {	
@@ -133,7 +113,7 @@ public class BankingOperations extends BankOperations {
 		System.out.println("Please enter your initial deposit:");
 		BigDecimal initialBalance = InputUtility.readBigDecimal(sc);
 
-		while (initialBalance.compareTo(minimumBalance) < 0) {
+		while (initialBalance.compareTo(minimumBalance) < 0 || initialBalance.stripTrailingZeros().scale() > 2) {
 		    System.out.println("Invalid initial deposit.");
 		    System.out.println("Please enter at least $" 
 		                       + minimumBalance 
@@ -474,7 +454,7 @@ public class BankingOperations extends BankOperations {
 	    System.out.println("Please enter the withdrawal amount: ");
 	    BigDecimal withdrawal_amount = InputUtility.readBigDecimal(sc);
 
-	    while (withdrawal_amount.compareTo(BigDecimal.ZERO) <= 0) {
+	    while (withdrawal_amount.compareTo(BigDecimal.ZERO) <= 0 || withdrawal_amount.stripTrailingZeros().scale() > 2) {
 	        logger.warn("Invalid withdrawal amount entered");
 	        System.out.println("Please enter a valid withdrawal amount:");
 	        withdrawal_amount = InputUtility.readBigDecimal(sc);

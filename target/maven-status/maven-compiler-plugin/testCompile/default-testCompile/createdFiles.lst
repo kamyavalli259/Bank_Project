@@ -1,1 +1,5 @@
-AllMethodsTest.class
+InputUtilityTest.class
+ExceptionTest.class
+ExistingModelTests.class
+DBConnectionTest.class
+BankingOperationsTest.class

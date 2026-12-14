@@ -5,14 +5,14 @@ import java.math.BigDecimal;
 public class SavingsAccount extends Account{
 
 	public SavingsAccount(int customer_id, BigDecimal balance, String created_date) {
-<span class="nc" id="L8">		super(customer_id, &quot;Savings&quot;, balance, created_date);</span>
-<span class="nc" id="L9">	}</span>
+<span class="fc" id="L8">		super(customer_id, &quot;Savings&quot;, balance, created_date);</span>
+<span class="fc" id="L9">	}</span>
 	
 	
 	//Balance must be $100
 	@Override
     public BigDecimal getMinimumBalance() {
-<span class="nc" id="L15">        return new BigDecimal(&quot;100.00&quot;);</span>
+<span class="fc" id="L15">        return new BigDecimal(&quot;100.00&quot;);</span>
     }
 	
 

@@ -5,15 +5,15 @@ import java.math.BigDecimal;
 public class CurrentAccount extends Account{
 
 	public CurrentAccount(int customer_id, BigDecimal balance, String created_date) {
-<span class="nc" id="L8">		super(customer_id, &quot;Current&quot;, balance, created_date);</span>
-<span class="nc" id="L9">	}</span>
+<span class="fc" id="L8">		super(customer_id, &quot;Current&quot;, balance, created_date);</span>
+<span class="fc" id="L9">	}</span>
 	
 	
 	//no overdrafts allowed
 	//Balance must be $0
 	@Override
 	public BigDecimal getMinimumBalance() {
-<span class="nc" id="L16">		return BigDecimal.ZERO;</span>
+<span class="fc" id="L16">		return BigDecimal.ZERO;</span>
 	}
 	
 

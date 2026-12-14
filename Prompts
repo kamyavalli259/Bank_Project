@@ -1,3 +1,46 @@
 1. 
 Analyze my existing BankingOperations.java and generate unit test cases in src/test/java/AccountTest.java . 
 Use @Test, @BeforeEach, appropriate assertions
+
+using the BankingOperations.java
+2. How do I retrieve transaction records from MySQL and store them in an ArrayList?
+
+3. How do I convert ResultSet records into Transaction objects?
+
+4. How do I filter transaction history using lambda expressions and the Stream API?
+
+5. How do I calculate total deposits, withdrawals, incoming transfers, and outgoing transfers using streams?
+
+6. How do I display transaction history in a formatted table?
+
+I have SavingsAccount and CurrentAccount which extends the Account class. 
+7. How do I implement different minimum balance requirements using inheritance and method overriding in the BakingOperations.java?
+
+8. How do I use PreparedStatement and ResultSet to insert, update, and retrieve records?
+9. How do I retrieve automatically generated customer IDs and account numbers?
+
+10 . 
+Act as a senior Java developer and review my BankingOperations.java class for code smells and coding standards.
+This is a console-based Banking Management System developed using Core Java 8, JDBC, MySQL, Maven, and Logback.
+Review the following areas:
+- Duplicate code and unnecessary complexity.
+- Long methods and violations of the Single Responsibility Principle.
+- Java naming conventions.
+- Unused variables, imports, and commented-out code.
+- JDBC resource management and try-with-resources.
+- Exception handling and transaction management.
+- Input validation and BigDecimal usage.
+- Logging practices and security concerns.
+- Readability, maintainability, and meaningful comments.
+
+For each code smell identified, provide:
+1. Method name and affected code.
+2. Explanation of the problem.
+3. Severity (High, Medium, or Low).
+4. Recommended refactoring.
+5. Before and after code snippets.
+
+Ensure all recommendations are compatible with Java 8. Preserve existing business logic, database schema, method signatures, and functionality. Do not introduce Spring Boot or additional frameworks.
+My existing JUnit tests are passing, with 81% instruction coverage and 70% branch coverage.
+Do not automatically modify the file or rewrite the entire class. Provide recommendations one method at a time so I can review and apply the changes manually.
+
