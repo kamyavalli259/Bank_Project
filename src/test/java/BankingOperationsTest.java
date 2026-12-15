@@ -22,6 +22,8 @@ import com.banking.operations.BankingOperations;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
+import java.sql.SQLException;
+
 public class BankingOperationsTest {
 
     private Connection conn;
@@ -32,7 +34,7 @@ public class BankingOperationsTest {
 
         conn = DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/BankingManagementTest",
-                "root",
+                System.getenv("BANKING_DB_USERNAME"),
                 System.getenv("BANKING_DB_PASSWORD")
         );
 
@@ -891,10 +893,173 @@ public class BankingOperationsTest {
     }
     
     
+    //test duplicate customer email
+    @Test
+    public void testCreateCustomerDuplicateEmail() {
+        String email = "duplicate" + java.util.UUID.randomUUID()+ "@gmail.com";
+        String input = "Mary Smith\n" + email + "\n1234567890\n";
+        Customer firstCustomer = operations.createCustomer(new Scanner(input), conn);
+        assertNotNull(firstCustomer);
+        Customer duplicateCustomer = operations.createCustomer(new Scanner(input), conn);
+        assertNull(duplicateCustomer);
+    }
+    
+    //account created with invalid customer id
+    @Test
+    public void testCreateBankAccountInvalidCustomer() throws Exception {
+        Scanner sc = new Scanner("2147483647\nSavings\n500\n");
+        Account account = operations.createBankAccount(sc, conn);
+        assertNull(account);
+        assertTrue(conn.getAutoCommit());
+    }
     
     
+    //Invalid account type
+    @Test
+    public void testCreateBankAccountInvalidAccountType() throws Exception {
+        int customerId = createTestCustomer();
+        Scanner sc = new Scanner(customerId + "\nChecking\nSavings\n500\n");
+        Account account = operations.createBankAccount(sc, conn);
+        assertNotNull(account);
+        assertEquals("Savings", account.getAccountType());
+    }
     
     
+    //account creation during active transaction
+    @Test
+    public void testCreateBankAccountActiveTransaction() throws Exception {
+        int customerId = createTestCustomer();
+        conn.setAutoCommit(false);
+        try {
+            Scanner sc = new Scanner(customerId + "\nSavings\n500\n");
+            Account account = operations.createBankAccount(sc, conn);
+            assertNull(account);
+        } finally {
+            conn.rollback();
+            conn.setAutoCommit(true);
+        }
+    }
+    
+    //Test deposit during an active transaction
+    @Test
+    public void testDepositMoneyActiveTransaction() throws Exception {
+        long accountNumber = createTestAccount("500");
+        conn.setAutoCommit(false);
+        try {
+            Scanner sc = new Scanner(accountNumber + "\n100\n");
+            boolean result = operations.depositMoney(sc, conn);
+            assertFalse(result);
+        } finally {
+            conn.rollback();
+            conn.setAutoCommit(true);
+        }
+    }
+    
+    
+    //Test withdrawal during an active transaction
+    @Test
+    public void testWithdrawMoneyActiveTransaction() throws Exception {
+        long accountNumber = createTestAccount("500");
+        conn.setAutoCommit(false);
+        try {
+            Scanner sc = new Scanner(accountNumber + "\n100\n");
+            boolean result = operations.withdrawMoney(sc, conn);
+            assertFalse(result);
+        } finally {
+            conn.rollback();
+            conn.setAutoCommit(true);
+        }
+    }
+    
+    
+    //Test transfer during an active transaction
+    @Test
+    public void testTransferMoneyActiveTransaction() throws Exception {
+        long senderAccount = createTestAccount("500");
+        long receiverAccount = createTestAccount("200");
+        conn.setAutoCommit(false);
+        try {
+            Scanner sc = new Scanner(
+                    senderAccount + "\n" +
+                    receiverAccount + "\n100\n");
+            boolean result = operations.transferMoney(sc, conn);
+            assertFalse(result);
+        } finally {
+            conn.rollback();
+            conn.setAutoCommit(true);
+        }
+    }
+    
+    //Test deposit with a closed database connection
+    @Test
+    public void testDepositMoneyClosedConnection() throws Exception {
+        try (Connection closedConn = java.sql.DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/BankingManagementTest",
+                System.getenv("BANKING_DB_USERNAME"),
+                System.getenv("BANKING_DB_PASSWORD"))) {
+            closedConn.close();
+            Scanner sc = new Scanner("123456789012\n100\n");
+            boolean result = operations.depositMoney(sc, closedConn);
+            assertFalse(result);
+        }
+    }
+    
+    //Test withdrawal with a closed database connection
+    @Test
+    public void testWithdrawMoneyClosedConnection() throws Exception {
+        try (Connection closedConn = java.sql.DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/BankingManagementTest",
+                System.getenv("BANKING_DB_USERNAME"),
+                System.getenv("BANKING_DB_PASSWORD"))) {
+            closedConn.close();
+            Scanner sc = new Scanner("123456789012\n100\n");
+            boolean result = operations.withdrawMoney(sc, closedConn);
+            assertFalse(result);
+        }
+    }
+    
+    //Test transfer with a closed connection
+    @Test
+    public void testTransferMoneyClosedConnection() throws Exception {
+        try (Connection closedConn = java.sql.DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/BankingManagementTest",
+                System.getenv("BANKING_DB_USERNAME"),
+                System.getenv("BANKING_DB_PASSWORD"))) {
+            closedConn.close();
+            Scanner sc = new Scanner("123456789012\n123456789013\n100\n");
+            boolean result = operations.transferMoney(sc, closedConn);
+            assertFalse(result);
+        }
+    }
+    
+    //Test account creation with a closed connection
+    @Test
+    public void testCreateBankAccountClosedConnection() throws Exception {
+        try (Connection closedConn = java.sql.DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/BankingManagementTest",
+                System.getenv("BANKING_DB_USERNAME"),
+                System.getenv("BANKING_DB_PASSWORD"))) {
+            closedConn.close();
+            Scanner sc = new Scanner("1\nSavings\n500\n");
+            Account account = operations.createBankAccount(sc, closedConn);
+            assertNull(account);
+        }
+    }
+    
+    //Incoming transfer history
+    @Test
+    public void testIncomingTransferHistory() throws Exception {
+        long senderAccount = createTestAccount("500");
+        long receiverAccount = createTestAccount("200");
+        Scanner sc = new Scanner(
+                senderAccount + "\n" +
+                receiverAccount + "\n100\n");
+
+        assertTrue(operations.transferMoney(sc, conn));
+        String history = getTransactionHistory(receiverAccount, "1");
+        assertTrue(history.contains("TRANSFER"));
+        assertTrue(history.contains("Total Transfer In  : $100.00"));
+    }
     
     
     

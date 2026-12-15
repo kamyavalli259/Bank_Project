@@ -12,127 +12,131 @@ import com.banking.utility.InputUtility;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-<span class="nc" id="L15">public class Main {</span>
+/**
+ * Manages the console-based banking application and coordinates
+ * user interaction with banking operations.
+ */
+<span class="nc" id="L19">public class Main {</span>
 	
-<span class="nc" id="L17">	private static final Logger logger = </span>
-<span class="nc" id="L18">			LoggerFactory.getLogger(Main.class);</span>
+<span class="fc" id="L21">	private static final Logger logger = LoggerFactory.getLogger(Main.class);</span>
+	
+	
+	/**
+	 * Entry point of the Banking Management System.
+	 * Establishes a database connection, displays the banking menu,
+	 * processes user selections, and releases resources on exit.
+	 *
+	 * @param args Command-line arguments
+	 */
 	public static void main(String[] args) {
 		int choice;
-<span class="nc" id="L21">		Connection conn = null;</span>
+<span class="fc" id="L33">		Connection conn = null;</span>
 		
-<span class="nc" id="L23">		logger.info(&quot;Banking Management System started&quot;);</span>
+<span class="fc" id="L35">		logger.info(&quot;Banking Management System started&quot;);</span>
 		
-		//System.out.println(&quot;Log file location: &quot; +
-		       // new java.io.File(&quot;logs/banking.log&quot;).getAbsolutePath());
-
-		//System.out.println(&quot;Log file exists: &quot; +
-		        //new java.io.File(&quot;logs/banking.log&quot;).exists());
-		
-<span class="nc" id="L31">		System.out.println(&quot;====================================&quot;);</span>
-<span class="nc" id="L32">		System.out.println(&quot;     BANKING MANAGEMENT SYSTEM    &quot;);</span>
-<span class="nc" id="L33">		System.out.println(&quot;====================================&quot;);</span>
+<span class="fc" id="L37">		System.out.println(&quot;====================================&quot;);</span>
+<span class="fc" id="L38">		System.out.println(&quot;     BANKING MANAGEMENT SYSTEM    &quot;);</span>
+<span class="fc" id="L39">		System.out.println(&quot;====================================&quot;);</span>
 
 		
 		//create and scanner object to take in the keyboard input from the console 
-<span class="nc" id="L37">		Scanner keyboard = new Scanner(System.in);</span>
+<span class="fc" id="L43">		Scanner keyboard = new Scanner(System.in);</span>
 		
-<span class="nc" id="L39">		BankOperations bo = new BankingOperations();</span>
+<span class="fc" id="L45">		BankOperations bo = new BankingOperations();</span>
 		
 		//creating connection to the database
 		try{
-<span class="nc" id="L43">			conn = DBConnection.getConnection();</span>
-<span class="nc" id="L44">			System.out.println(&quot;Database connection successful&quot;);</span>
+<span class="fc" id="L49">			conn = DBConnection.getConnection();</span>
+<span class="fc" id="L50">			System.out.println(&quot;Database connection successful&quot;);</span>
 			
-<span class="nc" id="L46">			logger.info(&quot;Database connection successful&quot;);</span>
+<span class="fc" id="L52">			logger.info(&quot;Database connection successful&quot;);</span>
 			
 			
-<span class="nc" id="L49">		}catch(SQLException e) {</span>
-<span class="nc" id="L50">			System.out.println(e.getMessage());</span>
-<span class="nc" id="L51">			System.out.println(&quot;Connection with the database failed&quot;);</span>
+<span class="nc" id="L55">		}catch(SQLException e) {</span>
+<span class="nc" id="L56">			System.out.println(e.getMessage());</span>
+<span class="nc" id="L57">			System.out.println(&quot;Connection with the database failed&quot;);</span>
 			
-<span class="nc" id="L53">			logger.error(&quot;Database connection failed&quot;, e);</span>
-<span class="nc" id="L54">			return;</span>
-			
-<span class="nc" id="L56">		}</span>
-		
+<span class="nc" id="L59">			logger.error(&quot;Database connection failed&quot;, e);</span>
+<span class="nc" id="L60">			return;	</span>
+<span class="fc" id="L61">		}	</span>
 		do {
 			
 			//Step 1: Display the banking Menu
-<span class="nc" id="L61">			System.out.println(&quot;1. Create Customer&quot;);</span>
-<span class="nc" id="L62">			System.out.println(&quot;2. Create Bank Account&quot;);</span>
-<span class="nc" id="L63">			System.out.println(&quot;3. View Customer Details&quot;);</span>
-<span class="nc" id="L64">			System.out.println(&quot;4. Deposit Money&quot;);</span>
-<span class="nc" id="L65">			System.out.println(&quot;5. Withdraw Money&quot;);</span>
-<span class="nc" id="L66">			System.out.println(&quot;6. Check Account Balance&quot;);</span>
-<span class="nc" id="L67">			System.out.println(&quot;7. Transfer Money&quot;);</span>
-<span class="nc" id="L68">			System.out.println(&quot;8. View Transaction History&quot;);</span>
-<span class="nc" id="L69">			System.out.println(&quot;9. Exit&quot;);</span>
-<span class="nc" id="L70">			System.out.println();</span>
-<span class="nc" id="L71">			System.out.print(&quot;Enter your choice: &quot;);</span>
+<span class="fc" id="L65">			System.out.println(&quot;1. Create Customer&quot;);</span>
+<span class="fc" id="L66">			System.out.println(&quot;2. Create Bank Account&quot;);</span>
+<span class="fc" id="L67">			System.out.println(&quot;3. View Customer Details&quot;);</span>
+<span class="fc" id="L68">			System.out.println(&quot;4. Deposit Money&quot;);</span>
+<span class="fc" id="L69">			System.out.println(&quot;5. Withdraw Money&quot;);</span>
+<span class="fc" id="L70">			System.out.println(&quot;6. Check Account Balance&quot;);</span>
+<span class="fc" id="L71">			System.out.println(&quot;7. Transfer Money&quot;);</span>
+<span class="fc" id="L72">			System.out.println(&quot;8. View Transaction History&quot;);</span>
+<span class="fc" id="L73">			System.out.println(&quot;9. Exit&quot;);</span>
+<span class="fc" id="L74">			System.out.println();</span>
+<span class="fc" id="L75">			System.out.print(&quot;Enter your choice: &quot;);</span>
 			//choice = keyboard.nextInt(); //step 2: read in the choice
-<span class="nc" id="L73">			choice = InputUtility.readInt(keyboard);</span>
+<span class="fc" id="L77">			choice = InputUtility.readInt(keyboard);</span>
 			
 			//step 3: handle the user's choice
-<span class="nc bnc" id="L76" title="All 10 branches missed.">			switch(choice) {</span>
+<span class="pc bpc" id="L80" title="8 of 10 branches missed.">			switch(choice) {</span>
 			case 1: 
-<span class="nc" id="L78">				System.out.println(&quot;You selected Create Customer&quot;);</span>
-<span class="nc" id="L79">				bo.createCustomer(keyboard, conn);</span>
-<span class="nc" id="L80">				break;</span>
-			case 2: 
-<span class="nc" id="L82">				System.out.println(&quot;You selected Create Bank Account&quot;);</span>
-<span class="nc" id="L83">				bo.createBankAccount(keyboard, conn);</span>
+<span class="nc" id="L82">				System.out.println(&quot;You selected Create Customer&quot;);</span>
+<span class="nc" id="L83">				bo.createCustomer(keyboard, conn);</span>
 <span class="nc" id="L84">				break;</span>
-			case 3:
-<span class="nc" id="L86">				System.out.println(&quot;You selected View Customer Details&quot;);</span>
-<span class="nc" id="L87">				bo.viewCustomerDetails(keyboard, conn);</span>
+			case 2: 
+<span class="nc" id="L86">				System.out.println(&quot;You selected Create Bank Account&quot;);</span>
+<span class="nc" id="L87">				bo.createBankAccount(keyboard, conn);</span>
 <span class="nc" id="L88">				break;</span>
-			case 4:
-<span class="nc" id="L90">				System.out.println(&quot;You selected Deposit Money&quot;);</span>
-<span class="nc" id="L91">				bo.depositMoney(keyboard, conn);</span>
+			case 3:
+<span class="nc" id="L90">				System.out.println(&quot;You selected View Customer Details&quot;);</span>
+<span class="nc" id="L91">				bo.viewCustomerDetails(keyboard, conn);</span>
 <span class="nc" id="L92">				break;</span>
+			case 4:
+<span class="nc" id="L94">				System.out.println(&quot;You selected Deposit Money&quot;);</span>
+<span class="nc" id="L95">				bo.depositMoney(keyboard, conn);</span>
+<span class="nc" id="L96">				break;</span>
 				
 			case 5: 
-<span class="nc" id="L95">				System.out.println(&quot;You selected Withdraw Money&quot;);</span>
-<span class="nc" id="L96">				bo.withdrawMoney(keyboard, conn);</span>
-<span class="nc" id="L97">				break;</span>
+<span class="nc" id="L99">				System.out.println(&quot;You selected Withdraw Money&quot;);</span>
+<span class="nc" id="L100">				bo.withdrawMoney(keyboard, conn);</span>
+<span class="nc" id="L101">				break;</span>
 			
 			case 6: 
-<span class="nc" id="L100">				System.out.println(&quot;You selected Check Account Balance&quot;);</span>
-<span class="nc" id="L101">				bo.checkAccountBalance(keyboard, conn);</span>
-<span class="nc" id="L102">				break;</span>
-			case 7: 
-<span class="nc" id="L104">				System.out.println(&quot;You selected Transfer Money&quot;);</span>
-<span class="nc" id="L105">				bo.transferMoney(keyboard, conn);</span>
+<span class="nc" id="L104">				System.out.println(&quot;You selected Check Account Balance&quot;);</span>
+<span class="nc" id="L105">				bo.checkAccountBalance(keyboard, conn);</span>
 <span class="nc" id="L106">				break;</span>
-			case 8: 
-<span class="nc" id="L108">				System.out.println(&quot;You selected View Transaction History&quot;);</span>
-<span class="nc" id="L109">				bo.viewTransactionHistory(keyboard, conn);</span>
+			case 7: 
+<span class="nc" id="L108">				System.out.println(&quot;You selected Transfer Money&quot;);</span>
+<span class="nc" id="L109">				bo.transferMoney(keyboard, conn);</span>
 <span class="nc" id="L110">				break;</span>
-			case 9:
-<span class="nc" id="L112">				System.out.println(&quot;Thank you for using the Banking Management System!&quot;);</span>
-<span class="nc" id="L113">				logger.info(&quot;Banking Management System exited&quot;);</span>
+			case 8: 
+<span class="nc" id="L112">				System.out.println(&quot;You selected View Transaction History&quot;);</span>
+<span class="nc" id="L113">				bo.viewTransactionHistory(keyboard, conn);</span>
 <span class="nc" id="L114">				break;</span>
+			case 9:
+<span class="fc" id="L116">				System.out.println(&quot;Thank you for using the Banking Management System!&quot;);</span>
+<span class="fc" id="L117">				logger.info(&quot;Banking Management System exited&quot;);</span>
+<span class="fc" id="L118">				break;</span>
 			default:
-<span class="nc" id="L116">				System.out.println(&quot;Error: Invalid choice number&quot;);</span>
-<span class="nc" id="L117">				logger.warn(&quot;Invalid menu choice: {}&quot;, choice);</span>
+<span class="fc" id="L120">				System.out.println(&quot;Error: Invalid choice number&quot;);</span>
+<span class="fc" id="L121">				logger.warn(&quot;Invalid menu choice: {}&quot;, choice);</span>
 				break;				
 			}
 			
-<span class="nc bnc" id="L121" title="All 2 branches missed.">		}while(choice!=9);</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">		}while(choice!=9);</span>
 		
 		// Close the database connection
 	    try {
-<span class="nc bnc" id="L125" title="All 2 branches missed.">	        if (conn != null) {</span>
-<span class="nc" id="L126">	            conn.close();</span>
-<span class="nc" id="L127">	            logger.info(&quot;Database connection closed&quot;);</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">	        if (conn != null) {</span>
+<span class="fc" id="L130">	            conn.close();</span>
+<span class="fc" id="L131">	            logger.info(&quot;Database connection closed&quot;);</span>
 	        }
-<span class="nc" id="L129">	    } catch (SQLException e) {</span>
-<span class="nc" id="L130">	        logger.error(&quot;Unable to close database connection&quot;);</span>
-<span class="nc" id="L131">	    }</span>
+<span class="nc" id="L133">	    } catch (SQLException e) {</span>
+<span class="nc" id="L134">	        logger.error(&quot;Unable to close database connection&quot;);</span>
+<span class="fc" id="L135">	    }</span>
 
-<span class="nc" id="L133">	    keyboard.close();</span>
-<span class="nc" id="L134">	    System.out.println(&quot;Program ended successfully&quot;);</span>
-<span class="nc" id="L135">	}</span>
+<span class="fc" id="L137">	    keyboard.close();</span>
+<span class="fc" id="L138">	    System.out.println(&quot;Program ended successfully&quot;);</span>
+<span class="fc" id="L139">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

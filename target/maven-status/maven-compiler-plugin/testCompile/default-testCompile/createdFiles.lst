@@ -1,4 +1,5 @@
 InputUtilityTest.class
+MainTest.class
 ExceptionTest.class
 ExistingModelTests.class
 DBConnectionTest.class

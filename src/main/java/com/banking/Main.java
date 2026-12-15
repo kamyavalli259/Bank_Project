@@ -12,21 +12,27 @@ import com.banking.utility.InputUtility;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Manages the console-based banking application and coordinates
+ * user interaction with banking operations.
+ */
 public class Main {
 	
-	private static final Logger logger = 
-			LoggerFactory.getLogger(Main.class);
+	private static final Logger logger = LoggerFactory.getLogger(Main.class);
+	
+	
+	/**
+	 * Entry point of the Banking Management System.
+	 * Establishes a database connection, displays the banking menu,
+	 * processes user selections, and releases resources on exit.
+	 *
+	 * @param args Command-line arguments
+	 */
 	public static void main(String[] args) {
 		int choice;
 		Connection conn = null;
 		
 		logger.info("Banking Management System started");
-		
-		//System.out.println("Log file location: " +
-		       // new java.io.File("logs/banking.log").getAbsolutePath());
-
-		//System.out.println("Log file exists: " +
-		        //new java.io.File("logs/banking.log").exists());
 		
 		System.out.println("====================================");
 		System.out.println("     BANKING MANAGEMENT SYSTEM    ");
@@ -51,10 +57,8 @@ public class Main {
 			System.out.println("Connection with the database failed");
 			
 			logger.error("Database connection failed", e);
-			return;
-			
-		}
-		
+			return;	
+		}	
 		do {
 			
 			//Step 1: Display the banking Menu

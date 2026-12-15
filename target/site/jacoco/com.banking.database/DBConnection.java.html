@@ -6,14 +6,14 @@ import java.sql.SQLException;
 
 <span class="nc" id="L7">public class DBConnection {</span>
 	
-<span class="nc" id="L9">	static String url = &quot;jdbc:mysql://localhost:3306/BankingManagement&quot;;</span>
-<span class="nc" id="L10">	static String username = &quot;root&quot;;</span>
-<span class="nc" id="L11">	static String password = &quot;Krishna12$&quot;;</span>
+<span class="fc" id="L9">	static String url = &quot;jdbc:mysql://localhost:3306/BankingManagement&quot;;</span>
+<span class="fc" id="L10">	static String username = &quot;root&quot;;</span>
+<span class="fc" id="L11">	static String password = System.getenv(&quot;BANKING_DB_PASSWORD&quot;);</span>
 	
 	
 	//calling the driverManger get connection
 	public static Connection getConnection() throws SQLException {
-<span class="nc" id="L16">		return DriverManager.getConnection(url,username, password);</span>
+<span class="fc" id="L16">		return DriverManager.getConnection(url,username, password);</span>
 		
 	}
 	

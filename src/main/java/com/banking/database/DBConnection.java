@@ -8,7 +8,7 @@ public class DBConnection {
 	
 	static String url = "jdbc:mysql://localhost:3306/BankingManagement";
 	static String username = "root";
-	static String password = "Krishna12$";
+	static String password = System.getenv("BANKING_DB_PASSWORD");
 	
 	
 	//calling the driverManger get connection

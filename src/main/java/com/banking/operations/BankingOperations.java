@@ -28,11 +28,27 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
+/**
+ * Implements core banking operations, including customer management,
+ * account creation, deposits, withdrawals, balance inquiries,
+ * fund transfers, and transaction history.
+ *
+ * Uses JDBC to interact with the MySQL database and SLF4J
+ * to log banking activities and errors.
+ */
 public class BankingOperations extends BankOperations {
 	
 	private static final Logger logger = LoggerFactory.getLogger(BankingOperations.class);
 	
-	// Creates a customer and assigns the database-generated customer ID
+	
+	/**
+	 * Creates a new customer using the provided name, email,
+	 * and phone number and stores the details in the database.
+	 *
+	 * @param sc Scanner used to read customer input
+	 * @param conn Database connection
+	 * @return Created Customer object, or null if creation fails
+	 */
 	@Override
 	public Customer createCustomer(Scanner sc, Connection conn) {
 	    logger.info("Customer creation started");
@@ -82,31 +98,42 @@ public class BankingOperations extends BankOperations {
 	    return c;
 	}
 	
+	
+	/**
+	 * Creates a savings or current account for a customer.
+	 * Validates the minimum balance, retrieves the generated
+	 * account number, and records the initial deposit if applicable.
+	 *
+	 * @param sc Scanner used to read account details
+	 * @param conn Database connection
+	 * @return Created Account object, or null if creation fails
+	 */
+	@Override
 	public Account createBankAccount(Scanner sc, Connection conn) {	
 		logger.info("Bank account creation started");
 		System.out.println("Please enter your customer_id: ");
-		int customer_id = InputUtility.readInt(sc);
+		int customerId = InputUtility.readInt(sc);
 		
 		System.out.println("Please select account type(Savings/Current): ");
-		String acc_type = sc.nextLine().trim();
+		String accountType = sc.nextLine().trim();
 		
-		while (!acc_type.toLowerCase().equals("savings") && !acc_type.toLowerCase().equals("current")) {		
+		while (!accountType.toLowerCase().equals("savings") && !accountType.toLowerCase().equals("current")) {		
 			System.out.println("Account selected should be savings or current");
 			System.out.println("Please select account type(Savings/Current): ");
-			acc_type = sc.nextLine().trim();	
+			accountType = sc.nextLine().trim();	
 		}
 		
 		LocalDate today = LocalDate.now();
-		Account a;		
-		if (acc_type.equalsIgnoreCase("Savings")) {
-		    a = new SavingsAccount(customer_id, BigDecimal.ZERO,
+		Account account;		
+		if (accountType.equalsIgnoreCase("Savings")) {
+		    account = new SavingsAccount(customerId, BigDecimal.ZERO,
 		                          today.toString());
 		} else {
-		    a = new CurrentAccount(customer_id, BigDecimal.ZERO,
+		    account = new CurrentAccount(customerId, BigDecimal.ZERO,
 		                          today.toString());
 		}
 		//runtime Polymorphism
-		BigDecimal minimumBalance = a.getMinimumBalance();
+		BigDecimal minimumBalance = account.getMinimumBalance();
 		System.out.println("Minimum balance required: $" + minimumBalance);
 		
 		//accept and validate the initial deposit 
@@ -122,7 +149,7 @@ public class BankingOperations extends BankOperations {
 		    initialBalance = InputUtility.readBigDecimal(sc);
 		}
 
-		a.setBalance(initialBalance);
+		account.setBalance(initialBalance);
 		
 		String sql = "INSERT INTO accounts "
 		        + "(customer_id, account_type, balance, create_date) "
@@ -140,10 +167,10 @@ public class BankingOperations extends BankOperations {
 		        try (PreparedStatement statement = conn.prepareStatement(
 		                sql, Statement.RETURN_GENERATED_KEYS)) {
 
-		            statement.setInt(1, a.getCustomerId());
-		            statement.setString(2, a.getAccountType());
-		            statement.setBigDecimal(3, a.getBalance());
-		            statement.setString(4, a.getDate());
+		            statement.setInt(1, account.getCustomerId());
+		            statement.setString(2, account.getAccountType());
+		            statement.setBigDecimal(3, account.getBalance());
+		            statement.setString(4, account.getDate());
 
 		            if (statement.executeUpdate() != 1) {
 		                throw new SQLException("Account creation failed");
@@ -153,8 +180,8 @@ public class BankingOperations extends BankOperations {
 		            try (ResultSet rs = statement.getGeneratedKeys()) {
 
 		                if (rs.next()) {
-		                    long account_id = rs.getLong(1);
-		                    a.setAccountNumber(account_id);
+		                    long accountNumber = rs.getLong(1);
+		                    account.setAccountNumber(accountNumber);
 		                } else {
 		                    throw new SQLException("Account number not generated");
 		                }
@@ -169,10 +196,8 @@ public class BankingOperations extends BankOperations {
 		                    + "transaction_reference, transaction_date) "
 		                    + "VALUES (?, ?, ?, ?, ?)";
 
-		            try (PreparedStatement statement2 =
-		                    conn.prepareStatement(sql2)) {
-
-		                statement2.setLong(1, a.getAccountNumber());
+		            try (PreparedStatement statement2 =conn.prepareStatement(sql2)) {
+		                statement2.setLong(1, account.getAccountNumber());
 		                statement2.setString(2, "DEPOSIT");
 		                statement2.setBigDecimal(3, initialBalance);
 		                statement2.setString(4, UUID.randomUUID().toString());
@@ -190,9 +215,9 @@ public class BankingOperations extends BankOperations {
 		        logger.info("Bank account created successfully");
 
 		        System.out.println("Account created successfully!");
-		        System.out.println("Account Number: " + a.getAccountNumber());
-		        System.out.println("Account Type: " + a.getAccountType());
-		        System.out.println("Initial Balance: $" + a.getBalance());
+		        System.out.println("Account Number: " + account.getAccountNumber());
+		        System.out.println("Account Type: " + account.getAccountType());
+		        System.out.println("Initial Balance: $" + account.getBalance());
 
 		    } catch (SQLException e) {
 
@@ -207,7 +232,7 @@ public class BankingOperations extends BankOperations {
 		    }
 
 		    conn.setAutoCommit(true);
-		    return a;
+		    return account;
 
 		} catch (SQLException e) {
 			logger.error("Database transaction or connection error", e);
@@ -226,8 +251,15 @@ public class BankingOperations extends BankOperations {
 	}// Closes the createBankAccount() method
 	
 	
-	//Customer object
-	//is that customer with email
+	/**
+	 * Retrieves and displays customer details using the email address.
+	 * Displays associated bank accounts, total number of accounts,
+	 * and combined account balance.
+	 *
+	 * @param sc Scanner used to read the customer's email
+	 * @param conn Database connection
+	 */
+	@Override
 	public void viewCustomerDetails(Scanner sc, Connection conn) {
 		logger.info("Customer details retrieval started");
 		System.out.println("Please enter your email: ");
@@ -316,6 +348,16 @@ public class BankingOperations extends BankOperations {
 		}		
 	}
 	
+	/**
+	 * Deposits money into an existing bank account.
+	 * Validates the deposit amount, updates the account balance,
+	 * and records the deposit transaction.
+	 *
+	 * @param sc Scanner used to read account number and deposit amount
+	 * @param conn Database connection
+	 * @return true if the operation succeeds, otherwise false
+	 */
+	@Override
 	public boolean depositMoney(Scanner sc, Connection conn) {
 		logger.info("Deposit operation started");
 	    System.out.println("Please enter your account number: ");
@@ -331,11 +373,8 @@ public class BankingOperations extends BankOperations {
 	        System.out.println("Please enter a valid deposit amount:");
 	        deposit_amount = InputUtility.readBigDecimal(sc);
 	    }
-
 	    String sql = "SELECT * FROM accounts WHERE account_number = ? FOR UPDATE";
-
 	    try {
-
 	        if (!conn.getAutoCommit()) {
 	            System.out.println("Another transaction is already active");
 	            return false;
@@ -345,16 +384,11 @@ public class BankingOperations extends BankOperations {
 	        conn.setAutoCommit(false);
 
 	        try {
-
-	            BigDecimal existingBalance;
-
+	        	BigDecimal existingBalance;
 	            // Retrieve the account balance
 	            try (PreparedStatement statement = conn.prepareStatement(sql)) {
-
 	                statement.setLong(1, account_number);
-
 	                try (ResultSet rs = statement.executeQuery()) {
-
 	                    if (rs.next()) {
 	                        existingBalance = rs.getBigDecimal("balance");
 	                    } else {
@@ -445,6 +479,16 @@ public class BankingOperations extends BankOperations {
 	    }
 	}
 	
+	
+	/**
+	 * Withdraws money from an existing bank account.
+	 * Checks available funds and minimum balance requirements,
+	 * updates the account balance, and records the withdrawal.
+	 *
+	 * @param sc Scanner used to read account number and withdrawal amount
+	 * @param conn Database connection
+	 * @return true if the operation succeeds, otherwise false
+	 */	
 	@Override
 	public boolean withdrawMoney(Scanner sc, Connection conn) {
 		logger.info("Withdrawal operation started");
@@ -605,7 +649,13 @@ public class BankingOperations extends BankOperations {
 	    }
 	}
 	
-	//retrieve info from MySQL
+	/**
+	 * Retrieves and displays the available balance of a bank account
+	 * using the provided account number.
+	 *
+	 * @param sc Scanner used to read the account number
+	 * @param conn Database connection
+	 */
 	@Override
 	public void checkAccountBalance(Scanner sc, Connection conn) {
 		logger.info("Balance inquiry started");
@@ -640,8 +690,16 @@ public class BankingOperations extends BankOperations {
 	    }
 	}
 	
-	
-	
+	/**
+	 * Transfers money between two different bank accounts.
+	 * Validates the accounts, transfer amount, and minimum balance.
+	 * Updates both account balances and records both transactions
+	 * using a common transaction reference within a database transaction.
+	 *
+	 * @param sc Scanner used to read account numbers and transfer amount
+	 * @param conn Database connection
+	 * @return true if the operation succeeds, otherwise false
+	 */
 	@Override
 	public boolean transferMoney(Scanner sc, Connection conn) {
 		logger.info("Transfer operation started");
@@ -843,14 +901,17 @@ public class BankingOperations extends BankOperations {
 	        return false;
 	    }
 	}
-	/*
-	 * 	- JDBC: Retrieve transactions from MySQL.
-		- Objects: Convert each database record into a Transaction object.
-		- Collections: Store the objects in an ArrayList<Transaction>.
-		- Lambda expressions: Filter transactions by type.
-		- Stream API: Calculate total deposits, withdrawals, and transfers.
+	
+	/**
+	 * Retrieves and displays the transaction history of a bank account.
+	 * Uses collections and the Stream API to filter transactions
+	 * by type and calculate summary totals for deposits, withdrawals,
+	 * incoming transfers, and outgoing transfers.
+	 *
+	 * @param sc Scanner used to read account number and filter choice
+	 * @param conn Database connection
 	 */
-
+	@Override
 	public void viewTransactionHistory(Scanner sc, Connection conn) {
 		logger.info("Transaction history retrieval started");
 	    System.out.println("Please enter your account number:");
@@ -936,17 +997,6 @@ public class BankingOperations extends BankOperations {
 	                        .collect(Collectors.toList());
 	                break;
 	        }
-
-	        /*System.out.println("========== TRANSACTION HISTORY ==========");
-	        System.out.printf(
-	        	    "%-6s %-12s %-12s %12s %-38s %-20s%n",
-	        	    "ID", "Account", "Type", "Amount", "Reference", "Date"
-	        	);
-
-	        for (Transaction t : transactions) {
-	            System.out.println(t);
-	        }*/
-	        
 	        System.out.println("\n========== TRANSACTION HISTORY ==========");
 	        System.out.println("--------------------------------------------------------------------------------------------------------------");
 	        System.out.printf(
@@ -954,17 +1004,6 @@ public class BankingOperations extends BankOperations {
 	            "ID", "Account", "Type", "Amount", "Reference", "Date"
 	        );
 	        System.out.println("--------------------------------------------------------------------------------------------------------------");
-
-
-	        /*for (Transaction t : transactions) {
-	            System.out.println(t);
-	        }*/
-	        
-	        /*transactions.stream()
-            .forEach(t -> System.out.println(t));*/
-	        
-	        /*filteredTransactions.stream()
-	        .forEach(t -> System.out.println(t));*/
 	        
 	        if (filteredTransactions.isEmpty()) {
 	            System.out.println("No transactions found for the selected type.");
@@ -980,10 +1019,6 @@ public class BankingOperations extends BankOperations {
 	                .filter(t -> t.getTransaction_type().equals("DEPOSIT"))
 	                .map(t -> t.getAmount())
 	                .reduce(BigDecimal.ZERO, BigDecimal::add);
-
-	        //System.out.println("Total Deposits: $" + totalDeposits);
-	        
-	        //transaction summary calculations using Stream API.
 	        
 	        //calculating total withdrawals
 	        BigDecimal totalWithdrawals = transactions.stream()
@@ -1009,30 +1044,17 @@ public class BankingOperations extends BankOperations {
 	        long totalTransactions = transactions.stream().count();
 	        
 	        System.out.println("\n========== TRANSACTION SUMMARY (ALL TYPES) ==========");
-
 	        System.out.println("Total Transactions : " + totalTransactions);
-
 	        System.out.printf("Total Deposits     : $%.2f%n", totalDeposits);
-
 	        System.out.printf("Total Withdrawals  : $%.2f%n", totalWithdrawals);
-
 	        System.out.printf("Total Transfer In  : $%.2f%n", totalTransferIn);
-
 	        System.out.printf("Total Transfer Out : $%.2f%n", totalTransferOut);
-
 	        System.out.println("=========================================");
 	        logger.info("Transaction history displayed successfully");
-
-	        
-
 	    } catch (SQLException e) {
-	    	logger.error("Transaction history retrieval failed. SQLState: {}",
-	                e.getSQLState());
+	    	logger.error("Transaction history retrieval failed. SQLState: {}",e.getSQLState());
 	        System.out.println(e.getMessage());
 	        System.out.println("Unable to retrieve transaction history");
 	    }
 	}
-	
-	
-
 }
