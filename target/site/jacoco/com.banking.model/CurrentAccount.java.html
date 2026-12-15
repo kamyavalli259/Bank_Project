@@ -2,18 +2,23 @@
 
 import java.math.BigDecimal;
 
+
+/**
+ * Represents a current account that extends Account
+ * and allows a minimum balance of zero.
+ */
 public class CurrentAccount extends Account{
 
 	public CurrentAccount(int customer_id, BigDecimal balance, String created_date) {
-<span class="fc" id="L8">		super(customer_id, &quot;Current&quot;, balance, created_date);</span>
-<span class="fc" id="L9">	}</span>
+<span class="fc" id="L13">		super(customer_id, &quot;Current&quot;, balance, created_date);</span>
+<span class="fc" id="L14">	}</span>
 	
 	
 	//no overdrafts allowed
 	//Balance must be $0
 	@Override
 	public BigDecimal getMinimumBalance() {
-<span class="fc" id="L16">		return BigDecimal.ZERO;</span>
+<span class="fc" id="L21">		return BigDecimal.ZERO;</span>
 	}
 	
 

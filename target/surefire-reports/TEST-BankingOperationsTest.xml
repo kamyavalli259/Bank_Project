@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="BankingOperationsTest" time="1.206" tests="44" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="BankingOperationsTest" time="1.358" tests="44" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -13,7 +13,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="/Applications/SpringToolsForEclipse.app/Contents/Eclipse/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.macosx.aarch64_25.0.4.v20260826-0822/jre/lib"/>
-    <property name="sun.java.command" value="/Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/surefire/surefirebooter-20261214193600457_3.jar /Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/surefire 2026-12-14T19-36-00_391-jvmRun1 surefire-20261214193600457_1tmp surefire_0-20261214193600457_2tmp"/>
+    <property name="sun.java.command" value="/Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/surefire/surefirebooter-20261214221538233_3.jar /Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/surefire 2026-12-14T22-15-38_166-jvmRun1 surefire-20261214221538233_1tmp surefire_0-20261214221538233_2tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/test-classes:/Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/classes:/Users/kamyavalli259/.m2/repository/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar:/Users/kamyavalli259/.m2/repository/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1.jar:/Users/kamyavalli259/.m2/repository/ch/qos/logback/logback-classic/1.3.15/logback-classic-1.3.15.jar:/Users/kamyavalli259/.m2/repository/ch/qos/logback/logback-core/1.3.15/logback-core-1.3.15.jar:/Users/kamyavalli259/.m2/repository/org/slf4j/slf4j-api/2.0.7/slf4j-api-2.0.7.jar:/Users/kamyavalli259/.m2/repository/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/Users/kamyavalli259/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/Users/kamyavalli259/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/kamyavalli259/.m2/repository/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/Users/kamyavalli259/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/kamyavalli259/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/Users/kamyavalli259/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/Users/kamyavalli259/.m2/repository/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:"/>
@@ -31,7 +31,7 @@
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="apple.awt.application.name" value="ForkedBooter"/>
-    <property name="surefire.real.class.path" value="/Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/surefire/surefirebooter-20261214193600457_3.jar"/>
+    <property name="surefire.real.class.path" value="/Users/kamyavalli259/Documents/sts-workspace/BankingManagementSystemMaven/target/surefire/surefirebooter-20261214221538233_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.runtime.version" value="25.0.4.1+1-LTS"/>
@@ -61,7 +61,7 @@
     <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="testTransferMoneyClosedConnection" classname="BankingOperationsTest" time="0.484">
+  <testcase name="testTransferMoneyClosedConnection" classname="BankingOperationsTest" time="0.536">
     <system-out><![CDATA[Please enter sender account number:
 Please enter receiver account number:
 Please enter the transfer amount:
@@ -70,14 +70,14 @@ Database transaction or connection error
 Verify the transfer status before retrying
 ]]></system-out>
   </testcase>
-  <testcase name="testDatabaseConnection" classname="BankingOperationsTest" time="0.014"/>
-  <testcase name="testInvalidDepositAmount" classname="BankingOperationsTest" time="0.054">
+  <testcase name="testDatabaseConnection" classname="BankingOperationsTest" time="0.015"/>
+  <testcase name="testInvalidDepositAmount" classname="BankingOperationsTest" time="0.055">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 704
+Account Number: 856
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -90,13 +90,13 @@ Deposit successful!
 Updated Balance: 700.00
 ]]></system-out>
   </testcase>
-  <testcase name="testTransferTransactionRecords" classname="BankingOperationsTest" time="0.029">
+  <testcase name="testTransferTransactionRecords" classname="BankingOperationsTest" time="0.031">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 705
+Account Number: 857
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your customer_id: 
@@ -104,7 +104,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 706
+Account Number: 858
 Account Type: Savings
 Initial Balance: $300.00
 Please enter sender account number:
@@ -114,16 +114,16 @@ Transfer successful!
 Transfer Amount: $200.00
 Sender Balance: $300.00
 Receiver Balance: $500.00
-Transaction Reference: 90df9877-8fa5-4a03-8e7c-905ed29b7881
+Transaction Reference: 430806f6-dd78-49e6-ae44-f25f34bb8f6d
 ]]></system-out>
   </testcase>
-  <testcase name="testTransferInvalidAccount" classname="BankingOperationsTest" time="0.02">
+  <testcase name="testTransferInvalidAccount" classname="BankingOperationsTest" time="0.021">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 707
+Account Number: 859
 Account Type: Savings
 Initial Balance: $500.00
 Please enter sender account number:
@@ -133,13 +133,13 @@ Account not found
 Transfer failed
 ]]></system-out>
   </testcase>
-  <testcase name="testWithdrawMoneyActiveTransaction" classname="BankingOperationsTest" time="0.015">
+  <testcase name="testWithdrawMoneyActiveTransaction" classname="BankingOperationsTest" time="0.018">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 708
+Account Number: 860
 Account Type: Savings
 Initial Balance: $500
 Please enter your account number: 
@@ -147,13 +147,13 @@ Please enter the withdrawal amount:
 Another transaction is already active
 ]]></system-out>
   </testcase>
-  <testcase name="testTransferMinimumBalance" classname="BankingOperationsTest" time="0.021">
+  <testcase name="testTransferMinimumBalance" classname="BankingOperationsTest" time="0.022">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 709
+Account Number: 861
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your customer_id: 
@@ -161,7 +161,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 710
+Account Number: 862
 Account Type: Savings
 Initial Balance: $300.00
 Please enter sender account number:
@@ -171,13 +171,13 @@ Minimum balance of $100.00 must be maintained
 Transfer failed
 ]]></system-out>
   </testcase>
-  <testcase name="testViewTransactionHistory" classname="BankingOperationsTest" time="0.023">
+  <testcase name="testViewTransactionHistory" classname="BankingOperationsTest" time="0.025">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 711
+Account Number: 863
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -187,13 +187,13 @@ Withdrawal successful!
 Updated Balance: 300.00
 ]]></system-out>
   </testcase>
-  <testcase name="testWithdrawalFilter" classname="BankingOperationsTest" time="0.019">
+  <testcase name="testWithdrawalFilter" classname="BankingOperationsTest" time="0.022">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 712
+Account Number: 864
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -209,7 +209,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 713
+Account Number: 865
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your customer_id: 
@@ -217,7 +217,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 714
+Account Number: 866
 Account Type: Savings
 Initial Balance: $300.00
 Please enter sender account number:
@@ -230,7 +230,7 @@ Transfer successful!
 Transfer Amount: $200.00
 Sender Balance: $300.00
 Receiver Balance: $500.00
-Transaction Reference: abb4bb08-b78b-4f52-bf3f-8bb244ba5409
+Transaction Reference: 8c2177d2-2901-4fc5-9845-a60eeaa4401e
 ]]></system-out>
   </testcase>
   <testcase name="testCreateCurrentAccount" classname="BankingOperationsTest" time="0.014">
@@ -239,29 +239,29 @@ Please select account type(Savings/Current):
 Minimum balance required: $0
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 715
+Account Number: 867
 Account Type: Current
 Initial Balance: $0
 ]]></system-out>
   </testcase>
-  <testcase name="testInitialDepositTransaction" classname="BankingOperationsTest" time="0.014">
+  <testcase name="testInitialDepositTransaction" classname="BankingOperationsTest" time="0.015">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 716
+Account Number: 868
 Account Type: Savings
 Initial Balance: $500.00
 ]]></system-out>
   </testcase>
-  <testcase name="testTransferSameAccount" classname="BankingOperationsTest" time="0.014">
+  <testcase name="testTransferSameAccount" classname="BankingOperationsTest" time="0.019">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 717
+Account Number: 869
 Account Type: Savings
 Initial Balance: $500.00
 Please enter sender account number:
@@ -269,7 +269,7 @@ Please enter receiver account number:
 Accounts cannot be the same
 ]]></system-out>
   </testcase>
-  <testcase name="testCreateBankAccountClosedConnection" classname="BankingOperationsTest" time="0.02">
+  <testcase name="testCreateBankAccountClosedConnection" classname="BankingOperationsTest" time="0.028">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
@@ -279,14 +279,14 @@ Database transaction or connection error
 Verify account creation status before retrying
 ]]></system-out>
   </testcase>
-  <testcase name="testNoTransactionHistory" classname="BankingOperationsTest" time="0.01"/>
-  <testcase name="testInsufficientBalance" classname="BankingOperationsTest" time="0.016">
+  <testcase name="testNoTransactionHistory" classname="BankingOperationsTest" time="0.014"/>
+  <testcase name="testInsufficientBalance" classname="BankingOperationsTest" time="0.03">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 718
+Account Number: 870
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -296,13 +296,13 @@ Insufficient balance
 Withdrawal failed
 ]]></system-out>
   </testcase>
-  <testcase name="testTransferMoneyActiveTransaction" classname="BankingOperationsTest" time="0.018">
+  <testcase name="testTransferMoneyActiveTransaction" classname="BankingOperationsTest" time="0.023">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 719
+Account Number: 871
 Account Type: Savings
 Initial Balance: $500
 Please enter your customer_id: 
@@ -310,7 +310,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 720
+Account Number: 872
 Account Type: Savings
 Initial Balance: $200
 Please enter sender account number:
@@ -319,13 +319,13 @@ Please enter the transfer amount:
 Another transaction is already active
 ]]></system-out>
   </testcase>
-  <testcase name="testTransferFilter" classname="BankingOperationsTest" time="0.02">
+  <testcase name="testTransferFilter" classname="BankingOperationsTest" time="0.029">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 721
+Account Number: 873
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your customer_id: 
@@ -333,7 +333,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 722
+Account Number: 874
 Account Type: Savings
 Initial Balance: $300.00
 Please enter sender account number:
@@ -343,16 +343,16 @@ Transfer successful!
 Transfer Amount: $200.00
 Sender Balance: $300.00
 Receiver Balance: $500.00
-Transaction Reference: 3a63b386-7d98-44c0-aa92-63a72c912720
+Transaction Reference: f9b89d99-2790-454a-8318-db1f31105d5c
 ]]></system-out>
   </testcase>
-  <testcase name="testSuccessfulDeposit" classname="BankingOperationsTest" time="0.017">
+  <testcase name="testSuccessfulDeposit" classname="BankingOperationsTest" time="0.019">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 723
+Account Number: 875
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -362,13 +362,13 @@ Deposit successful!
 Updated Balance: 700.00
 ]]></system-out>
   </testcase>
-  <testcase name="testTransferInsufficientBalance" classname="BankingOperationsTest" time="0.023">
+  <testcase name="testTransferInsufficientBalance" classname="BankingOperationsTest" time="0.019">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 724
+Account Number: 876
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your customer_id: 
@@ -376,7 +376,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 725
+Account Number: 877
 Account Type: Savings
 Initial Balance: $300.00
 Please enter sender account number:
@@ -386,7 +386,7 @@ Insufficient balance
 Transfer failed
 ]]></system-out>
   </testcase>
-  <testcase name="testDepositMoneyClosedConnection" classname="BankingOperationsTest" time="0.023">
+  <testcase name="testDepositMoneyClosedConnection" classname="BankingOperationsTest" time="0.024">
     <system-out><![CDATA[Please enter your account number: 
 Please enter the deposit amount: 
 No operations allowed after connection closed.
@@ -394,22 +394,22 @@ Database transaction or connection error
 Verify the deposit status before retrying
 ]]></system-out>
   </testcase>
-  <testcase name="testCreateCustomer" classname="BankingOperationsTest" time="0.011">
+  <testcase name="testCreateCustomer" classname="BankingOperationsTest" time="0.014">
     <system-out><![CDATA[Please enter your name: 
 Please enter your email: 
 Please enter your phone number: 
-Your customer ID is: 791
+Your customer ID is: 959
 Customer created Successfully
 ]]></system-out>
   </testcase>
-  <testcase name="testCustomerNotFound" classname="BankingOperationsTest" time="0.009"/>
-  <testcase name="testDepositMoneyActiveTransaction" classname="BankingOperationsTest" time="0.012">
+  <testcase name="testCustomerNotFound" classname="BankingOperationsTest" time="0.01"/>
+  <testcase name="testDepositMoneyActiveTransaction" classname="BankingOperationsTest" time="0.013">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 726
+Account Number: 878
 Account Type: Savings
 Initial Balance: $500
 Please enter your account number: 
@@ -425,7 +425,7 @@ Please enter your initial deposit:
 Invalid initial deposit.
 Please enter at least $100.00 with no more than two decimal places:
 Account created successfully!
-Account Number: 727
+Account Number: 879
 Account Type: Savings
 Initial Balance: $100
 ]]></system-out>
@@ -436,7 +436,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 728
+Account Number: 880
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -445,29 +445,29 @@ Minimum balance of $100.00 must be maintained
 Withdrawal failed
 ]]></system-out>
   </testcase>
-  <testcase name="testViewCustomerDetails" classname="BankingOperationsTest" time="0.015">
+  <testcase name="testViewCustomerDetails" classname="BankingOperationsTest" time="0.014">
     <system-out><![CDATA[Please enter your name: 
 Please enter your email: 
 Please enter your phone number: 
-Your customer ID is: 795
+Your customer ID is: 963
 Customer created Successfully
 Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 729
+Account Number: 881
 Account Type: Savings
 Initial Balance: $500.00
 ]]></system-out>
   </testcase>
-  <testcase name="testSuccessfulWithdrawal" classname="BankingOperationsTest" time="0.015">
+  <testcase name="testSuccessfulWithdrawal" classname="BankingOperationsTest" time="0.014">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 730
+Account Number: 882
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -477,18 +477,18 @@ Withdrawal successful!
 Updated Balance: 300.00
 ]]></system-out>
   </testcase>
-  <testcase name="testCreateSavingsAccount" classname="BankingOperationsTest" time="0.011">
+  <testcase name="testCreateSavingsAccount" classname="BankingOperationsTest" time="0.012">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 731
+Account Number: 883
 Account Type: Savings
 Initial Balance: $500.00
 ]]></system-out>
   </testcase>
-  <testcase name="testCreateBankAccountActiveTransaction" classname="BankingOperationsTest" time="0.011">
+  <testcase name="testCreateBankAccountActiveTransaction" classname="BankingOperationsTest" time="0.01">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
@@ -496,26 +496,26 @@ Please enter your initial deposit:
 Another transaction is already active
 ]]></system-out>
   </testcase>
-  <testcase name="testCustomerWithoutAccounts" classname="BankingOperationsTest" time="0.011">
+  <testcase name="testCustomerWithoutAccounts" classname="BankingOperationsTest" time="0.01">
     <system-out><![CDATA[Please enter your name: 
 Please enter your email: 
 Please enter your phone number: 
-Your customer ID is: 799
+Your customer ID is: 967
 Customer created Successfully
 ]]></system-out>
   </testcase>
-  <testcase name="testInvalidTransactionFilter" classname="BankingOperationsTest" time="0.012">
+  <testcase name="testInvalidTransactionFilter" classname="BankingOperationsTest" time="0.013">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 732
+Account Number: 884
 Account Type: Savings
 Initial Balance: $500.00
 ]]></system-out>
   </testcase>
-  <testcase name="testWithdrawMoneyClosedConnection" classname="BankingOperationsTest" time="0.015">
+  <testcase name="testWithdrawMoneyClosedConnection" classname="BankingOperationsTest" time="0.016">
     <system-out><![CDATA[Please enter your account number: 
 Please enter the withdrawal amount: 
 No operations allowed after connection closed.
@@ -523,13 +523,13 @@ Database transaction or connection error
 Verify the withdrawal status before retrying
 ]]></system-out>
   </testcase>
-  <testcase name="testSuccessfulTransfer" classname="BankingOperationsTest" time="0.017">
+  <testcase name="testSuccessfulTransfer" classname="BankingOperationsTest" time="0.02">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 733
+Account Number: 885
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your customer_id: 
@@ -537,7 +537,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 734
+Account Number: 886
 Account Type: Savings
 Initial Balance: $300.00
 Please enter sender account number:
@@ -547,10 +547,10 @@ Transfer successful!
 Transfer Amount: $200.00
 Sender Balance: $300.00
 Receiver Balance: $500.00
-Transaction Reference: 5fc5b5b2-44f4-46ce-9eb4-b40d94becfaf
+Transaction Reference: e46355ef-8000-477d-9061-790c7bd1f21a
 ]]></system-out>
   </testcase>
-  <testcase name="testCreateBankAccountInvalidCustomer" classname="BankingOperationsTest" time="0.013">
+  <testcase name="testCreateBankAccountInvalidCustomer" classname="BankingOperationsTest" time="0.014">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
@@ -559,21 +559,21 @@ Cannot add or update a child row: a foreign key constraint fails (`bankingmanage
 Account creation failed
 ]]></system-out>
   </testcase>
-  <testcase name="testCheckBalanceInvalidAccount" classname="BankingOperationsTest" time="0.009"/>
-  <testcase name="testCreateCustomerDuplicateEmail" classname="BankingOperationsTest" time="0.01">
+  <testcase name="testCheckBalanceInvalidAccount" classname="BankingOperationsTest" time="0.01"/>
+  <testcase name="testCreateCustomerDuplicateEmail" classname="BankingOperationsTest" time="0.012">
     <system-out><![CDATA[Please enter your name: 
 Please enter your email: 
 Please enter your phone number: 
-Your customer ID is: 803
+Your customer ID is: 971
 Customer created Successfully
 Please enter your name: 
 Please enter your email: 
 Please enter your phone number: 
-Duplicate entry 'duplicateddb859ed-c89c-4eba-9142-0e037828b61d@gmail.com' for key 'customers.email'
+Duplicate entry 'duplicatefc032092-3ee2-4e9a-9293-9af83e149840@gmail.com' for key 'customers.email'
 Could not add customer to database
 ]]></system-out>
   </testcase>
-  <testcase name="testCreateBankAccountInvalidAccountType" classname="BankingOperationsTest" time="0.011">
+  <testcase name="testCreateBankAccountInvalidAccountType" classname="BankingOperationsTest" time="0.012">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Account selected should be savings or current
@@ -581,18 +581,18 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 736
+Account Number: 888
 Account Type: Savings
 Initial Balance: $500
 ]]></system-out>
   </testcase>
-  <testcase name="testDepositFilter" classname="BankingOperationsTest" time="0.015">
+  <testcase name="testDepositFilter" classname="BankingOperationsTest" time="0.022">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 737
+Account Number: 889
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -602,13 +602,13 @@ Withdrawal successful!
 Updated Balance: 300.00
 ]]></system-out>
   </testcase>
-  <testcase name="testInvalidWithdrawalAmount" classname="BankingOperationsTest" time="0.014">
+  <testcase name="testInvalidWithdrawalAmount" classname="BankingOperationsTest" time="0.016">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 738
+Account Number: 890
 Account Type: Savings
 Initial Balance: $500.00
 Please enter your account number: 
@@ -621,38 +621,38 @@ Withdrawal successful!
 Updated Balance: 300.00
 ]]></system-out>
   </testcase>
-  <testcase name="testDepositInvalidAccount" classname="BankingOperationsTest" time="0.009">
+  <testcase name="testDepositInvalidAccount" classname="BankingOperationsTest" time="0.01">
     <system-out><![CDATA[Please enter your account number: 
 Please enter the deposit amount: 
 Account not found
 Deposit failed
 ]]></system-out>
   </testcase>
-  <testcase name="testWithdrawalInvalidAccount" classname="BankingOperationsTest" time="0.008">
+  <testcase name="testWithdrawalInvalidAccount" classname="BankingOperationsTest" time="0.011">
     <system-out><![CDATA[Please enter your account number: 
 Please enter the withdrawal amount: 
 Account not found
 Withdrawal failed
 ]]></system-out>
   </testcase>
-  <testcase name="testCheckAccountBalance" classname="BankingOperationsTest" time="0.016">
+  <testcase name="testCheckAccountBalance" classname="BankingOperationsTest" time="0.017">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 739
+Account Number: 891
 Account Type: Savings
 Initial Balance: $500.00
 ]]></system-out>
   </testcase>
-  <testcase name="testIncomingTransferHistory" classname="BankingOperationsTest" time="0.016">
+  <testcase name="testIncomingTransferHistory" classname="BankingOperationsTest" time="0.022">
     <system-out><![CDATA[Please enter your customer_id: 
 Please select account type(Savings/Current): 
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 740
+Account Number: 892
 Account Type: Savings
 Initial Balance: $500
 Please enter your customer_id: 
@@ -660,7 +660,7 @@ Please select account type(Savings/Current):
 Minimum balance required: $100.00
 Please enter your initial deposit:
 Account created successfully!
-Account Number: 741
+Account Number: 893
 Account Type: Savings
 Initial Balance: $200
 Please enter sender account number:
@@ -670,7 +670,7 @@ Transfer successful!
 Transfer Amount: $100
 Sender Balance: $400.00
 Receiver Balance: $300.00
-Transaction Reference: d071e77f-857d-448b-84ac-53f44d67fd1a
+Transaction Reference: 7d59043f-3a86-4a7f-a173-3679d84c0287
 ]]></system-out>
   </testcase>
 </testsuite>

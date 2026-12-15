@@ -2,6 +2,11 @@
 
 import java.math.BigDecimal;
 
+
+/**
+ * Represents a banking transaction containing a transaction ID,
+ * account number, transaction type, amount, reference, and date.
+ */
 public class Transaction {
 	//MYSQL generates the transactionID
 	//static int transcation_count = 0;
@@ -13,60 +18,60 @@ public class Transaction {
 	private String transaction_date;
 	
 	public Transaction(int transaction_id, long account_number, String transaction_type, BigDecimal amount, String transaction_reference,
-<span class="fc" id="L16">			String transaction_date) {</span>
-<span class="fc" id="L17">		this.transaction_id = transaction_id;</span>
+<span class="fc" id="L21">			String transaction_date) {</span>
+<span class="fc" id="L22">		this.transaction_id = transaction_id;</span>
 		//transaction_id = transcation_count;
 		//transcation_count++;
-<span class="fc" id="L20">		this.account_number = account_number;</span>
-<span class="fc" id="L21">		this.transaction_type = transaction_type;</span>
-<span class="fc" id="L22">		this.amount = amount;</span>
-<span class="fc" id="L23">		this.transaction_reference = transaction_reference;</span>
-<span class="fc" id="L24">		this.transaction_date = transaction_date;</span>
-<span class="fc" id="L25">	}</span>
+<span class="fc" id="L25">		this.account_number = account_number;</span>
+<span class="fc" id="L26">		this.transaction_type = transaction_type;</span>
+<span class="fc" id="L27">		this.amount = amount;</span>
+<span class="fc" id="L28">		this.transaction_reference = transaction_reference;</span>
+<span class="fc" id="L29">		this.transaction_date = transaction_date;</span>
+<span class="fc" id="L30">	}</span>
 	
 	public int getTransactionID() {
-<span class="fc" id="L28">		return transaction_id;</span>
+<span class="fc" id="L33">		return transaction_id;</span>
 	}
 
 	public long getAccount_number() {
-<span class="fc" id="L32">		return account_number;</span>
+<span class="fc" id="L37">		return account_number;</span>
 	}
 
 	public void setAccount_number(long account_number) {
-<span class="fc" id="L36">		this.account_number = account_number;</span>
-<span class="fc" id="L37">	}</span>
+<span class="fc" id="L41">		this.account_number = account_number;</span>
+<span class="fc" id="L42">	}</span>
 
 	public String getTransaction_type() {
-<span class="fc" id="L40">		return transaction_type;</span>
+<span class="fc" id="L45">		return transaction_type;</span>
 	}
 
 	public void setTransaction_type(String transaction_type) {
-<span class="fc" id="L44">		this.transaction_type = transaction_type;</span>
-<span class="fc" id="L45">	}</span>
+<span class="fc" id="L49">		this.transaction_type = transaction_type;</span>
+<span class="fc" id="L50">	}</span>
 
 	public BigDecimal getAmount() {
-<span class="fc" id="L48">		return amount;</span>
+<span class="fc" id="L53">		return amount;</span>
 	}
 
 	public void setAmount(BigDecimal amount) {
-<span class="fc" id="L52">		this.amount = amount;</span>
-<span class="fc" id="L53">	}</span>
+<span class="fc" id="L57">		this.amount = amount;</span>
+<span class="fc" id="L58">	}</span>
 
 	public String getTransaction_reference() {
-<span class="fc" id="L56">		return transaction_reference;</span>
+<span class="fc" id="L61">		return transaction_reference;</span>
 	}
 
 	public void setTransaction_reference(String transaction_reference) {
-<span class="fc" id="L60">		this.transaction_reference = transaction_reference;</span>
-<span class="fc" id="L61">	}</span>
+<span class="fc" id="L65">		this.transaction_reference = transaction_reference;</span>
+<span class="fc" id="L66">	}</span>
 
 	public String getTransaction_date() {
-<span class="fc" id="L64">		return transaction_date;</span>
+<span class="fc" id="L69">		return transaction_date;</span>
 	}
 
 	public void setTransaction_date(String transaction_date) {
-<span class="fc" id="L68">		this.transaction_date = transaction_date;</span>
-<span class="fc" id="L69">	}</span>
+<span class="fc" id="L73">		this.transaction_date = transaction_date;</span>
+<span class="fc" id="L74">	}</span>
 	
 	/*@Override
 	public String toString() {
@@ -93,10 +98,10 @@ public class Transaction {
 	//table format 
 	@Override
 	public String toString() {
-<span class="fc" id="L96">	    return String.format(</span>
+<span class="fc" id="L101">	    return String.format(</span>
 	        &quot;%-6d %-12d %-12s %12.2f   %-38s %-20s&quot;,
-<span class="fc" id="L98">	        transaction_id,</span>
-<span class="fc" id="L99">	        account_number,</span>
+<span class="fc" id="L103">	        transaction_id,</span>
+<span class="fc" id="L104">	        account_number,</span>
 	        transaction_type,
 	        amount,
 	        transaction_reference,

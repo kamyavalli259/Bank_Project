@@ -1,0 +1,27 @@
+# Maven build files and generated reports
+target/
+
+# Java compiled files
+*.class
+
+# Application logs
+logs/
+*.log
+
+# Sensitive configuration files
+.env
+.env.*
+!.env.example
+db.properties
+
+# macOS files
+.DS_Store
+
+# STS and Eclipse configuration files
+.settings/
+.classpath
+.project
+.factorypath
+
+# Local run configurations
+*.launch

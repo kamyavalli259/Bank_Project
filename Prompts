@@ -1,3 +1,6 @@
+
+CHATGPT
+
 1. 
 Analyze my existing BankingOperations.java and generate unit test cases in src/test/java/AccountTest.java . 
 Use @Test, @BeforeEach, appropriate assertions
@@ -19,7 +22,9 @@ I have SavingsAccount and CurrentAccount which extends the Account class.
 8. How do I use PreparedStatement and ResultSet to insert, update, and retrieve records?
 9. How do I retrieve automatically generated customer IDs and account numbers?
 
-10 . 
+
+GITHUB COPILOT
+
 Act as a senior Java developer and review my BankingOperations.java class for code smells and coding standards.
 This is a console-based Banking Management System developed using Core Java 8, JDBC, MySQL, Maven, and Logback.
 Review the following areas:
@@ -43,4 +48,10 @@ For each code smell identified, provide:
 Ensure all recommendations are compatible with Java 8. Preserve existing business logic, database schema, method signatures, and functionality. Do not introduce Spring Boot or additional frameworks.
 My existing JUnit tests are passing, with 81% instruction coverage and 70% branch coverage.
 Do not automatically modify the file or rewrite the entire class. Provide recommendations one method at a time so I can review and apply the changes manually.
+
+
+
+
+
+
 

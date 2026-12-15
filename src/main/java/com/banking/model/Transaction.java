@@ -2,6 +2,11 @@ package com.banking.model;
 
 import java.math.BigDecimal;
 
+
+/**
+ * Represents a banking transaction containing a transaction ID,
+ * account number, transaction type, amount, reference, and date.
+ */
 public class Transaction {
 	//MYSQL generates the transactionID
 	//static int transcation_count = 0;

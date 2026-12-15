@@ -2,17 +2,22 @@
 
 import java.math.BigDecimal;
 
+
+/**
+ * Represents a savings account that extends Account
+ * and requires a minimum balance of $100.
+ */
 public class SavingsAccount extends Account{
 
 	public SavingsAccount(int customer_id, BigDecimal balance, String created_date) {
-<span class="fc" id="L8">		super(customer_id, &quot;Savings&quot;, balance, created_date);</span>
-<span class="fc" id="L9">	}</span>
+<span class="fc" id="L13">		super(customer_id, &quot;Savings&quot;, balance, created_date);</span>
+<span class="fc" id="L14">	}</span>
 	
 	
 	//Balance must be $100
 	@Override
     public BigDecimal getMinimumBalance() {
-<span class="fc" id="L15">        return new BigDecimal(&quot;100.00&quot;);</span>
+<span class="fc" id="L20">        return new BigDecimal(&quot;100.00&quot;);</span>
     }
 	
 

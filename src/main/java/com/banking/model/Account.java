@@ -3,6 +3,12 @@ package com.banking.model;
 
 import java.math.BigDecimal;
 
+
+/**
+ * Represents a bank account with an account number,
+ * customer ID, account type, balance, and creation date.
+ * Provides common properties and behavior for bank accounts.
+ */
 public class Account {
 	static int account_count = 0; 
 	private long account_number;

@@ -4,16 +4,27 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-<span class="nc" id="L7">public class DBConnection {</span>
+
+/**
+ * Manages MySQL database connectivity using JDBC.
+ * Retrieves database credentials from environment variables.
+ */
+<span class="nc" id="L12">public class DBConnection {</span>
 	
-<span class="fc" id="L9">	static String url = &quot;jdbc:mysql://localhost:3306/BankingManagement&quot;;</span>
-<span class="fc" id="L10">	static String username = &quot;root&quot;;</span>
-<span class="fc" id="L11">	static String password = System.getenv(&quot;BANKING_DB_PASSWORD&quot;);</span>
+<span class="fc" id="L14">	static String url = &quot;jdbc:mysql://localhost:3306/BankingManagement&quot;;</span>
+<span class="fc" id="L15">	static String username = &quot;root&quot;;</span>
+<span class="fc" id="L16">	static String password = System.getenv(&quot;BANKING_DB_PASSWORD&quot;);</span>
 	
 	
 	//calling the driverManger get connection
+	/**
+	 * Establishes a connection to the MySQL database.
+	 *
+	 * @return Active database connection
+	 * @throws SQLException if the connection fails
+	 */
 	public static Connection getConnection() throws SQLException {
-<span class="fc" id="L16">		return DriverManager.getConnection(url,username, password);</span>
+<span class="fc" id="L27">		return DriverManager.getConnection(url,username, password);</span>
 		
 	}
 	

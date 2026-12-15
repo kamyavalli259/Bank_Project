@@ -3,20 +3,20 @@ import java.math.BigDecimal;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-//reads from the Scanner safely
 /**
- * Reads and validates integer input from the user.
- * Repeatedly prompts the user until a valid integer is entered.
- *
- * @param sc Scanner object used to read user input
- * @return the valid integer entered by the user
+ * Provides reusable methods for reading and validating
+ * user input in the Banking Management System.
+ * Handles invalid input and prompts users to enter valid values.
  */
-
-//Reads a valid integer from the user.
-//If the user enters invalid input, displays an error message
-//and repeatedly asks for input until a valid integer is entered.
-
-<span class="nc" id="L19">public class InputUtility {</span>
+<span class="nc" id="L11">public class InputUtility {</span>
+	
+	
+	/**
+	 * Reads and validates an integer value.
+	 *
+	 * @param sc Scanner used to read user input
+	 * @return Valid integer value
+	 */
 	public static int readInt(Scanner sc) {
 <span class="fc" id="L21">		boolean notEnterANumber = true;</span>
 <span class="fc" id="L22">		int value = 0;</span>
@@ -35,83 +35,121 @@ import java.util.Scanner;
 <span class="fc" id="L35">		return value; 	</span>
 	}
 	
+	
+	/**
+	 * Reads and validates a double value.
+	 *
+	 * @param sc Scanner used to read user input
+	 * @return Valid double value
+	 */
 	public static double readDouble(Scanner sc) {
-<span class="fc" id="L39">		boolean notEnterANumber = true;</span>
-<span class="fc" id="L40">		double value = 0.0;</span>
-<span class="fc bfc" id="L41" title="All 2 branches covered.">		while(notEnterANumber) {</span>
+<span class="fc" id="L46">		boolean notEnterANumber = true;</span>
+<span class="fc" id="L47">		double value = 0.0;</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">		while(notEnterANumber) {</span>
 			try {
-<span class="fc" id="L43">				value = sc.nextDouble();</span>
-<span class="fc" id="L44">				notEnterANumber = false;	</span>
-<span class="fc" id="L45">			}catch (InputMismatchException e) {</span>
+<span class="fc" id="L50">				value = sc.nextDouble();</span>
+<span class="fc" id="L51">				notEnterANumber = false;	</span>
+<span class="fc" id="L52">			}catch (InputMismatchException e) {</span>
 				//System.out.println(e.getMessage());
-<span class="fc" id="L47">				System.out.println(&quot;Invalid input. Please enter an double value:&quot;);</span>
-<span class="fc" id="L48">				sc.nextLine(); //remove the invalid input from the scanner</span>
-<span class="fc" id="L49">			}</span>
+<span class="fc" id="L54">				System.out.println(&quot;Invalid input. Please enter an double value:&quot;);</span>
+<span class="fc" id="L55">				sc.nextLine(); //remove the invalid input from the scanner</span>
+<span class="fc" id="L56">			}</span>
 			
 		}
-<span class="fc" id="L52">		sc.nextLine();</span>
-<span class="fc" id="L53">		return value; 	</span>
+<span class="fc" id="L59">		sc.nextLine();</span>
+<span class="fc" id="L60">		return value; 	</span>
 	}
 	
+	/**
+	 * Reads and validates a long integer value.
+	 *
+	 * @param sc Scanner used to read user input
+	 * @return Valid long value
+	 */
 	public static long readLong(Scanner sc) {
-<span class="fc" id="L57">	    boolean notEnterANumber = true;</span>
-<span class="fc" id="L58">	    long value = 0L;</span>
-<span class="fc bfc" id="L59" title="All 2 branches covered.">	    while (notEnterANumber) {</span>
+<span class="fc" id="L70">	    boolean notEnterANumber = true;</span>
+<span class="fc" id="L71">	    long value = 0L;</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">	    while (notEnterANumber) {</span>
 	    	try {
-<span class="fc" id="L61">	            value = sc.nextLong();</span>
-<span class="fc" id="L62">	            notEnterANumber = false;</span>
-<span class="fc" id="L63">	        } catch (InputMismatchException e) {</span>
-<span class="fc" id="L64">	            System.out.println(&quot;Invalid input. Please enter a long value:&quot;);</span>
-<span class="fc" id="L65">	            sc.nextLine();</span>
-<span class="fc" id="L66">	        }</span>
+<span class="fc" id="L74">	            value = sc.nextLong();</span>
+<span class="fc" id="L75">	            notEnterANumber = false;</span>
+<span class="fc" id="L76">	        } catch (InputMismatchException e) {</span>
+<span class="fc" id="L77">	            System.out.println(&quot;Invalid input. Please enter a long value:&quot;);</span>
+<span class="fc" id="L78">	            sc.nextLine();</span>
+<span class="fc" id="L79">	        }</span>
 	    }
-<span class="fc" id="L68">	    sc.nextLine();</span>
-<span class="fc" id="L69">	    return value;</span>
+<span class="fc" id="L81">	    sc.nextLine();</span>
+<span class="fc" id="L82">	    return value;</span>
 	}
 	
+	/**
+	 * Reads a BigDecimal value for precise monetary calculations.
+	 *
+	 * @param sc Scanner used to read user input
+	 * @return Valid BigDecimal value
+	 */
 	public static BigDecimal readBigDecimal(Scanner sc) {
-<span class="fc" id="L73">	    boolean notEnterANumber = true;</span>
-<span class="fc" id="L74">	    BigDecimal value = BigDecimal.ZERO;</span>
-<span class="fc bfc" id="L75" title="All 2 branches covered.">	    while (notEnterANumber) {</span>
+<span class="fc" id="L92">	    boolean notEnterANumber = true;</span>
+<span class="fc" id="L93">	    BigDecimal value = BigDecimal.ZERO;</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">	    while (notEnterANumber) {</span>
 	        try {
-<span class="fc" id="L77">	            value = sc.nextBigDecimal();</span>
-<span class="fc" id="L78">	            notEnterANumber = false;</span>
-<span class="fc" id="L79">	        } catch (InputMismatchException e) {</span>
-<span class="fc" id="L80">	            System.out.println(&quot;Invalid input. Please enter a decimal value:&quot;);</span>
-<span class="fc" id="L81">	            sc.nextLine();</span>
-<span class="fc" id="L82">	        }</span>
+<span class="fc" id="L96">	            value = sc.nextBigDecimal();</span>
+<span class="fc" id="L97">	            notEnterANumber = false;</span>
+<span class="fc" id="L98">	        } catch (InputMismatchException e) {</span>
+<span class="fc" id="L99">	            System.out.println(&quot;Invalid input. Please enter a decimal value:&quot;);</span>
+<span class="fc" id="L100">	            sc.nextLine();</span>
+<span class="fc" id="L101">	        }</span>
 	    }
-<span class="fc" id="L84">	    sc.nextLine();</span>
-<span class="fc" id="L85">	    return value;</span>
+<span class="fc" id="L103">	    sc.nextLine();</span>
+<span class="fc" id="L104">	    return value;</span>
 	}
 	
 	
+	/**
+	 * Validates that the customer name is not empty
+	 * and does not exceed 100 characters.
+	 *
+	 * @param sc Scanner used to read user input
+	 * @return Valid customer name
+	 */
 	public static String readName(Scanner sc) {
-<span class="fc" id="L90">	    String name = sc.nextLine().trim();</span>
-<span class="fc bfc" id="L91" title="All 4 branches covered.">	    while (name.isEmpty() || name.length() &gt; 100) {</span>
-<span class="fc" id="L92">	        System.out.println(&quot;Invalid name. Please enter again:&quot;);</span>
-<span class="fc" id="L93">	        name = sc.nextLine().trim();</span>
+<span class="fc" id="L116">	    String name = sc.nextLine().trim();</span>
+<span class="fc bfc" id="L117" title="All 4 branches covered.">	    while (name.isEmpty() || name.length() &gt; 100) {</span>
+<span class="fc" id="L118">	        System.out.println(&quot;Invalid name. Please enter again:&quot;);</span>
+<span class="fc" id="L119">	        name = sc.nextLine().trim();</span>
 	    }
-<span class="fc" id="L95">	    return name;</span>
+<span class="fc" id="L121">	    return name;</span>
 	}
 
+	/**
+	 * Validates the email address format and length.
+	 *
+	 * @param sc Scanner used to read user input
+	 * @return Valid email address
+	 */
 	public static String readEmail(Scanner sc) {
-<span class="fc" id="L99">	    String email = sc.nextLine().trim();</span>
-<span class="fc bfc" id="L100" title="All 2 branches covered.">	    while (!email.matches(&quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)</span>
-<span class="fc bfc" id="L101" title="All 2 branches covered.">	            || email.length() &gt; 100) {</span>
-<span class="fc" id="L102">	        System.out.println(&quot;Invalid email. Please enter a valid email:&quot;);</span>
-<span class="fc" id="L103">	        email = sc.nextLine().trim();</span>
+<span class="fc" id="L131">	    String email = sc.nextLine().trim();</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">	    while (!email.matches(&quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">	            || email.length() &gt; 100) {</span>
+<span class="fc" id="L134">	        System.out.println(&quot;Invalid email. Please enter a valid email:&quot;);</span>
+<span class="fc" id="L135">	        email = sc.nextLine().trim();</span>
 	    }
-<span class="fc" id="L105">	    return email;</span>
+<span class="fc" id="L137">	    return email;</span>
 	}
-
+	
+	/**
+	 * Validates that the phone number contains exactly ten digits.
+	 *
+	 * @param sc Scanner used to read user input
+	 * @return Valid phone number
+	 */
 	public static String readPhoneNumber(Scanner sc) {
-<span class="fc" id="L109">	    String phone = sc.nextLine().trim();</span>
-<span class="fc bfc" id="L110" title="All 2 branches covered.">	    while (!phone.matches(&quot;[0-9]{10}&quot;)) {</span>
-<span class="fc" id="L111">	        System.out.println(&quot;Invalid phone number. Please enter 10 digits:&quot;);</span>
-<span class="fc" id="L112">	        phone = sc.nextLine().trim();</span>
+<span class="fc" id="L147">	    String phone = sc.nextLine().trim();</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">	    while (!phone.matches(&quot;[0-9]{10}&quot;)) {</span>
+<span class="fc" id="L149">	        System.out.println(&quot;Invalid phone number. Please enter 10 digits:&quot;);</span>
+<span class="fc" id="L150">	        phone = sc.nextLine().trim();</span>
 	    }
-<span class="fc" id="L114">	    return phone;</span>
+<span class="fc" id="L152">	    return phone;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

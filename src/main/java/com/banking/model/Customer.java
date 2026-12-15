@@ -1,5 +1,10 @@
 package com.banking.model;
 
+
+/**
+ * Represents a bank customer with a unique customer ID,
+ * name, email address, and phone number.
+ */
 public class Customer {
 	
 	private int customer_id;

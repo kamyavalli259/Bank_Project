@@ -5785,3 +5785,1766 @@ java.sql.SQLException: Access denied for user 'root'@'localhost' (using password
 2026-12-14 19:39:38,763 WARN [main] c.b.Main [Main.java:121] - Invalid menu choice: 10
 2026-12-14 19:39:38,763 INFO [main] c.b.Main [Main.java:117] - Banking Management System exited
 2026-12-14 19:39:38,765 INFO [main] c.b.Main [Main.java:131] - Database connection closed
+2026-12-14 22:10:54,419 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,429 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:886] - Transfer database error. SQLState: 08003
+2026-12-14 22:10:54,514 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,523 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,524 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:10:54,525 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:10:54,525 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:10:54,525 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:10:54,537 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:10:54,554 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,557 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,559 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,562 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,563 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,568 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:10:54,584 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,587 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,587 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,589 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:10:54,603 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,605 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,606 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:54,619 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,622 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,623 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,625 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,626 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,628 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:10:54,641 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,643 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,644 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:54,646 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:10:54,647 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:10:54,651 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:10:54,665 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,670 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,670 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:54,673 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:10:54,674 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:10:54,676 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:10:54,688 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,690 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,691 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,694 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,694 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,695 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:10:54,695 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:10:54,695 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:10:54,699 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:10:54,711 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,713 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,724 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,726 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,739 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,741 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,742 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,742 WARN [main] c.b.o.BankingOperations [BankingOperations.java:714] - Transfer rejected: Same sender and receiver
+2026-12-14 22:10:54,761 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,762 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:238] - Database transaction or connection error
+java.sql.SQLNonTransientConnectionException: No operations allowed after connection closed.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:102)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:89)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:81)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:55)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:65)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:64)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2153)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:163)
+	at BankingOperationsTest.testCreateBankAccountClosedConnection(BankingOperationsTest.java:1044)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.mysql.cj.exceptions.ConnectionIsClosedException: No operations allowed after connection closed.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:52)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:95)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:140)
+	at com.mysql.cj.NativeSession.checkClosed(NativeSession.java:915)
+	at com.mysql.cj.jdbc.ConnectionImpl.checkClosed(ConnectionImpl.java:586)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2079)
+	... 76 common frames omitted
+2026-12-14 22:10:54,774 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:10:54,774 INFO [main] c.b.o.BankingOperations [BankingOperations.java:958] - No transactions found
+2026-12-14 22:10:54,787 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,790 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,790 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:54,791 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:10:54,805 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,807 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,808 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,810 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,810 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,822 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,824 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,825 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,827 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,827 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,831 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:10:54,831 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:10:54,832 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:10:54,845 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,847 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,847 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:10:54,849 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:10:54,867 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,869 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,870 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,871 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,872 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:54,873 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:10:54,891 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:10:54,892 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:467] - Deposit database error. SQLState: 08003
+2026-12-14 22:10:54,902 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:10:54,903 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:10:54,914 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:10:54,915 WARN [main] c.b.o.BankingOperations [BankingOperations.java:339] - Customer not found
+2026-12-14 22:10:54,924 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,926 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,926 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:10:54,937 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,938 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,948 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,949 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,950 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:54,950 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:10:54,960 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:10:54,961 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:10:54,962 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,964 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,964 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:10:54,965 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:10:54,975 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,976 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:54,977 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:54,979 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:10:54,989 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:54,990 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,000 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,009 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:10:55,010 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:10:55,011 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:10:55,011 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:10:55,021 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,022 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,022 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:10:55,023 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:10:55,023 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:10:55,023 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:10:55,038 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:55,039 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:637] - Withdrawal database error. SQLState: 08003
+2026-12-14 22:10:55,048 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,050 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,051 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,052 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,052 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:55,055 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:10:55,083 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,090 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:225] - Account creation failed
+java.sql.SQLIntegrityConstraintViolationException: Cannot add or update a child row: a foreign key constraint fails (`bankingmanagementtest`.`accounts`, CONSTRAINT `fk_test_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`))
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:175)
+	at BankingOperationsTest.testCreateBankAccountInvalidCustomer(BankingOperationsTest.java:911)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-14 22:10:55,098 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:10:55,099 WARN [main] c.b.o.BankingOperations [BankingOperations.java:687] - Unable to retrieve account balance
+2026-12-14 22:10:55,105 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:10:55,106 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:10:55,107 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:10:55,109 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:90] - Customer creation failed
+java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'duplicatec2ec9c01-a0f7-4c2d-a055-51646fea5a8e@gmail.com' for key 'customers.email'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createCustomer(BankingOperations.java:77)
+	at BankingOperationsTest.testCreateCustomerDuplicateEmail(BankingOperationsTest.java:903)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-14 22:10:55,173 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,175 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,183 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,185 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,185 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:55,186 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:10:55,186 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:10:55,188 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:10:55,201 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,203 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,203 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:55,203 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:10:55,203 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:10:55,203 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:10:55,205 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:10:55,227 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:10:55,228 WARN [main] c.b.o.BankingOperations [BankingOperations.java:451] - Deposit failed. Transaction rolled back
+2026-12-14 22:10:55,236 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:10:55,237 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:10:55,245 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,247 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,247 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:10:55,247 INFO [main] c.b.o.BankingOperations [BankingOperations.java:673] - Account balance retrieved successfully
+2026-12-14 22:10:55,257 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,258 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,259 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:10:55,260 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:10:55,260 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:10:55,262 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:10:55,262 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:10:55,263 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:10:55,296 INFO [main] c.b.Main [Main.java:35] - Banking Management System started
+2026-12-14 22:10:55,303 INFO [main] c.b.Main [Main.java:52] - Database connection successful
+2026-12-14 22:10:55,304 WARN [main] c.b.Main [Main.java:121] - Invalid menu choice: 10
+2026-12-14 22:10:55,304 INFO [main] c.b.Main [Main.java:117] - Banking Management System exited
+2026-12-14 22:10:55,304 INFO [main] c.b.Main [Main.java:131] - Database connection closed
+2026-12-14 22:11:29,928 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:29,935 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:886] - Transfer database error. SQLState: 08003
+2026-12-14 22:11:29,987 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:29,997 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:29,998 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:11:29,999 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:11:29,999 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:11:29,999 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:11:30,005 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:11:30,023 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,030 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,031 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,035 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,035 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,040 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:11:30,055 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,058 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,058 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,062 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:11:30,074 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,077 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,078 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,091 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,093 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,094 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,098 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,098 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,100 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:11:30,113 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,117 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,118 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,123 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:11:30,124 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:11:30,129 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:11:30,142 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,146 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,147 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,150 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:11:30,151 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:11:30,152 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:11:30,164 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,167 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,168 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,170 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,170 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,171 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:11:30,171 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:11:30,171 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:11:30,176 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:11:30,189 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,191 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,202 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,204 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,217 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,220 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,221 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,221 WARN [main] c.b.o.BankingOperations [BankingOperations.java:714] - Transfer rejected: Same sender and receiver
+2026-12-14 22:11:30,242 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,243 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:238] - Database transaction or connection error
+java.sql.SQLNonTransientConnectionException: No operations allowed after connection closed.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:102)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:89)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:81)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:55)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:65)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:64)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2153)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:163)
+	at BankingOperationsTest.testCreateBankAccountClosedConnection(BankingOperationsTest.java:1044)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:94)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:47)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:70)
+	at org.eclipse.jdt.internal.junit5.runner.JUnit5TestReference.run(JUnit5TestReference.java:100)
+	at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:40)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:596)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:824)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:494)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:225)
+Caused by: com.mysql.cj.exceptions.ConnectionIsClosedException: No operations allowed after connection closed.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:52)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:95)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:140)
+	at com.mysql.cj.NativeSession.checkClosed(NativeSession.java:915)
+	at com.mysql.cj.jdbc.ConnectionImpl.checkClosed(ConnectionImpl.java:586)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2079)
+	... 75 common frames omitted
+2026-12-14 22:11:30,253 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:11:30,254 INFO [main] c.b.o.BankingOperations [BankingOperations.java:958] - No transactions found
+2026-12-14 22:11:30,264 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,266 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,267 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,268 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:11:30,280 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,282 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,283 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,286 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,286 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,299 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,302 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,303 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,304 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,305 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,309 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:11:30,310 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:11:30,312 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:11:30,324 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,331 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,332 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:11:30,337 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:11:30,349 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,352 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,354 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,356 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,356 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,357 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:11:30,375 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:11:30,375 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:467] - Deposit database error. SQLState: 08003
+2026-12-14 22:11:30,384 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:11:30,386 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:11:30,396 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:11:30,396 WARN [main] c.b.o.BankingOperations [BankingOperations.java:339] - Customer not found
+2026-12-14 22:11:30,405 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,407 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,407 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:11:30,418 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,420 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,429 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,431 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,431 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,432 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:11:30,442 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:11:30,443 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:11:30,444 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,446 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,446 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:11:30,447 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:11:30,457 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,459 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,459 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,461 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:11:30,472 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,473 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,484 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,493 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:11:30,495 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:11:30,495 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:11:30,496 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:11:30,506 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,507 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,508 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:11:30,509 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:11:30,509 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:11:30,510 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:11:30,525 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,526 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:637] - Withdrawal database error. SQLState: 08003
+2026-12-14 22:11:30,536 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,538 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,539 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,541 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,541 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,545 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:11:30,558 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,563 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:225] - Account creation failed
+java.sql.SQLIntegrityConstraintViolationException: Cannot add or update a child row: a foreign key constraint fails (`bankingmanagementtest`.`accounts`, CONSTRAINT `fk_test_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`))
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:175)
+	at BankingOperationsTest.testCreateBankAccountInvalidCustomer(BankingOperationsTest.java:911)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:94)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:47)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:70)
+	at org.eclipse.jdt.internal.junit5.runner.JUnit5TestReference.run(JUnit5TestReference.java:100)
+	at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:40)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:596)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:824)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:494)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:225)
+2026-12-14 22:11:30,572 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:11:30,573 WARN [main] c.b.o.BankingOperations [BankingOperations.java:687] - Unable to retrieve account balance
+2026-12-14 22:11:30,582 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:11:30,583 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:11:30,583 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:11:30,584 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:90] - Customer creation failed
+java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'duplicatef953f49b-54b0-4494-b16a-598e39263c94@gmail.com' for key 'customers.email'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createCustomer(BankingOperations.java:77)
+	at BankingOperationsTest.testCreateCustomerDuplicateEmail(BankingOperationsTest.java:903)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:94)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:47)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:70)
+	at org.eclipse.jdt.internal.junit5.runner.JUnit5TestReference.run(JUnit5TestReference.java:100)
+	at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:40)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:596)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:824)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:494)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:225)
+2026-12-14 22:11:30,595 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,596 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,606 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,608 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,608 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,611 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:11:30,611 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:11:30,613 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:11:30,622 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,625 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,625 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,626 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:11:30,626 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:11:30,626 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:11:30,628 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:11:30,638 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:11:30,639 WARN [main] c.b.o.BankingOperations [BankingOperations.java:451] - Deposit failed. Transaction rolled back
+2026-12-14 22:11:30,648 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:11:30,649 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:11:30,658 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,660 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,661 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:11:30,661 INFO [main] c.b.o.BankingOperations [BankingOperations.java:673] - Account balance retrieved successfully
+2026-12-14 22:11:30,670 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,672 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,672 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:11:30,673 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:11:30,674 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:11:30,676 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:11:30,676 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:11:30,678 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:14:00,584 INFO [main] c.b.Main [Main.java:35] - Banking Management System started
+2026-12-14 22:14:00,823 INFO [main] c.b.Main [Main.java:52] - Database connection successful
+2026-12-14 22:14:00,824 WARN [main] c.b.Main [Main.java:121] - Invalid menu choice: 10
+2026-12-14 22:14:00,825 INFO [main] c.b.Main [Main.java:117] - Banking Management System exited
+2026-12-14 22:14:00,826 INFO [main] c.b.Main [Main.java:131] - Database connection closed
+2026-12-14 22:15:39,361 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,372 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:886] - Transfer database error. SQLState: 08003
+2026-12-14 22:15:39,443 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,451 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,451 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:15:39,452 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:15:39,452 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:15:39,453 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:15:39,457 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:15:39,473 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,477 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,479 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,482 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,483 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,487 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:15:39,504 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,506 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,507 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,509 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:15:39,523 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,526 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,527 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:39,540 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,543 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,544 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,546 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,547 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,549 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:15:39,563 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,565 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,566 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:39,568 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:15:39,569 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:15:39,573 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:15:39,587 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,590 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,591 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:39,594 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:15:39,594 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:15:39,596 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:15:39,610 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,612 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,613 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,615 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,616 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,616 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:15:39,616 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:15:39,616 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:15:39,620 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:15:39,633 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,635 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,647 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,649 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,663 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,666 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,667 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,667 WARN [main] c.b.o.BankingOperations [BankingOperations.java:714] - Transfer rejected: Same sender and receiver
+2026-12-14 22:15:39,694 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,694 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:238] - Database transaction or connection error
+java.sql.SQLNonTransientConnectionException: No operations allowed after connection closed.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:102)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:89)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:81)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:55)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:65)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:64)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2153)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:163)
+	at BankingOperationsTest.testCreateBankAccountClosedConnection(BankingOperationsTest.java:1044)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.mysql.cj.exceptions.ConnectionIsClosedException: No operations allowed after connection closed.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:52)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:95)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:140)
+	at com.mysql.cj.NativeSession.checkClosed(NativeSession.java:915)
+	at com.mysql.cj.jdbc.ConnectionImpl.checkClosed(ConnectionImpl.java:586)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2079)
+	... 76 common frames omitted
+2026-12-14 22:15:39,710 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:15:39,712 INFO [main] c.b.o.BankingOperations [BankingOperations.java:958] - No transactions found
+2026-12-14 22:15:39,728 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,731 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,732 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:39,734 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:15:39,754 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,757 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,759 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,762 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,762 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,777 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,780 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,781 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,784 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,784 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,789 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:15:39,789 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:15:39,792 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:15:39,807 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,809 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,810 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:15:39,812 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:15:39,823 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,826 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,827 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,829 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,829 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:39,831 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:15:39,850 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:15:39,856 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:467] - Deposit database error. SQLState: 08003
+2026-12-14 22:15:39,868 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:15:39,869 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:15:39,880 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:15:39,881 WARN [main] c.b.o.BankingOperations [BankingOperations.java:339] - Customer not found
+2026-12-14 22:15:39,890 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,892 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,893 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:15:39,904 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,905 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,916 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,918 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,918 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:39,919 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:15:39,929 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:15:39,930 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:15:39,930 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,932 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,932 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:15:39,933 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:15:39,944 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,946 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,946 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:39,948 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:15:39,959 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,960 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,970 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,979 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:15:39,981 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:15:39,981 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:15:39,981 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:15:39,991 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:39,993 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:39,993 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:15:39,994 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:15:39,994 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:15:39,994 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:15:40,010 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:40,010 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:637] - Withdrawal database error. SQLState: 08003
+2026-12-14 22:15:40,020 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,022 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,023 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,026 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,026 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:40,029 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:15:40,040 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,045 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:225] - Account creation failed
+java.sql.SQLIntegrityConstraintViolationException: Cannot add or update a child row: a foreign key constraint fails (`bankingmanagementtest`.`accounts`, CONSTRAINT `fk_test_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`))
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:175)
+	at BankingOperationsTest.testCreateBankAccountInvalidCustomer(BankingOperationsTest.java:911)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-14 22:15:40,055 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:15:40,055 WARN [main] c.b.o.BankingOperations [BankingOperations.java:687] - Unable to retrieve account balance
+2026-12-14 22:15:40,065 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:15:40,067 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:15:40,067 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:15:40,068 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:90] - Customer creation failed
+java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'duplicatefc032092-3ee2-4e9a-9293-9af83e149840@gmail.com' for key 'customers.email'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createCustomer(BankingOperations.java:77)
+	at BankingOperationsTest.testCreateCustomerDuplicateEmail(BankingOperationsTest.java:903)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-14 22:15:40,079 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,080 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,091 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,098 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,099 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:40,101 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:15:40,101 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:15:40,103 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:15:40,114 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,116 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,116 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:40,116 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:15:40,116 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:15:40,116 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:15:40,119 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:15:40,128 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:15:40,130 WARN [main] c.b.o.BankingOperations [BankingOperations.java:451] - Deposit failed. Transaction rolled back
+2026-12-14 22:15:40,139 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:15:40,140 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:15:40,150 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,151 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,156 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:15:40,157 INFO [main] c.b.o.BankingOperations [BankingOperations.java:673] - Account balance retrieved successfully
+2026-12-14 22:15:40,171 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,172 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,173 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:15:40,176 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:15:40,176 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:15:40,179 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:15:40,179 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:15:40,180 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:15:40,228 INFO [main] c.b.Main [Main.java:35] - Banking Management System started
+2026-12-14 22:15:40,234 INFO [main] c.b.Main [Main.java:52] - Database connection successful
+2026-12-14 22:15:40,235 WARN [main] c.b.Main [Main.java:121] - Invalid menu choice: 10
+2026-12-14 22:15:40,235 INFO [main] c.b.Main [Main.java:117] - Banking Management System exited
+2026-12-14 22:15:40,235 INFO [main] c.b.Main [Main.java:131] - Database connection closed
+2026-12-14 22:16:32,080 INFO [main] c.b.Main [Main.java:35] - Banking Management System started
+2026-12-14 22:16:32,336 INFO [main] c.b.Main [Main.java:52] - Database connection successful
+2026-12-14 22:16:32,338 WARN [main] c.b.Main [Main.java:121] - Invalid menu choice: 10
+2026-12-14 22:16:32,338 INFO [main] c.b.Main [Main.java:117] - Banking Management System exited
+2026-12-14 22:16:32,340 INFO [main] c.b.Main [Main.java:131] - Database connection closed
+2026-12-14 22:16:56,347 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,354 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:886] - Transfer database error. SQLState: 08003
+2026-12-14 22:16:56,415 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,422 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,423 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:16:56,424 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:16:56,424 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:16:56,424 WARN [main] c.b.o.BankingOperations [BankingOperations.java:371] - Invalid deposit amount entered
+2026-12-14 22:16:56,430 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:16:56,449 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,454 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,457 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,463 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,463 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,470 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:16:56,487 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,491 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,492 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,494 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:16:56,508 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,511 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,512 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:56,524 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,527 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,529 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,532 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,532 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,534 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:16:56,548 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,553 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,554 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:56,560 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:16:56,561 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:16:56,565 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:16:56,580 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,583 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,584 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:56,587 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:16:56,587 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:16:56,590 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:16:56,606 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,611 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,613 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,616 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,616 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,617 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:16:56,617 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:16:56,617 WARN [main] c.b.o.BankingOperations [BankingOperations.java:728] - Invalid transfer amount entered
+2026-12-14 22:16:56,621 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:16:56,635 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,637 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,650 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,652 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,667 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,670 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,670 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,670 WARN [main] c.b.o.BankingOperations [BankingOperations.java:714] - Transfer rejected: Same sender and receiver
+2026-12-14 22:16:56,693 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,694 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:238] - Database transaction or connection error
+java.sql.SQLNonTransientConnectionException: No operations allowed after connection closed.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:102)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:89)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:81)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:55)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:65)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:64)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2153)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:163)
+	at BankingOperationsTest.testCreateBankAccountClosedConnection(BankingOperationsTest.java:1044)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:94)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:47)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:70)
+	at org.eclipse.jdt.internal.junit5.runner.JUnit5TestReference.run(JUnit5TestReference.java:100)
+	at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:40)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:596)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:824)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:494)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:225)
+Caused by: com.mysql.cj.exceptions.ConnectionIsClosedException: No operations allowed after connection closed.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:52)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:95)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:140)
+	at com.mysql.cj.NativeSession.checkClosed(NativeSession.java:915)
+	at com.mysql.cj.jdbc.ConnectionImpl.checkClosed(ConnectionImpl.java:586)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2079)
+	... 75 common frames omitted
+2026-12-14 22:16:56,706 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:16:56,707 INFO [main] c.b.o.BankingOperations [BankingOperations.java:958] - No transactions found
+2026-12-14 22:16:56,718 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,721 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,722 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:56,723 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:16:56,737 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,740 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,741 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,746 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,746 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,759 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,761 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,762 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,765 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,765 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,769 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:16:56,770 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:16:56,772 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:16:56,784 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,786 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,787 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:16:56,789 INFO [main] c.b.o.BankingOperations [BankingOperations.java:441] - Deposit completed successfully
+2026-12-14 22:16:56,802 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,805 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,807 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,811 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,812 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:56,814 WARN [main] c.b.o.BankingOperations [BankingOperations.java:870] - Transfer failed. Transaction rolled back
+2026-12-14 22:16:56,833 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:16:56,834 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:467] - Deposit database error. SQLState: 08003
+2026-12-14 22:16:56,844 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:16:56,846 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:16:56,855 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:16:56,856 WARN [main] c.b.o.BankingOperations [BankingOperations.java:339] - Customer not found
+2026-12-14 22:16:56,866 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,868 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,869 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:16:56,881 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,883 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,895 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,896 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,897 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:56,898 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:16:56,907 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:16:56,908 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:16:56,909 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,911 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,912 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:16:56,912 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:16:56,923 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,925 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,925 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:56,928 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:16:56,938 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,943 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,953 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,965 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:16:56,966 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:16:56,966 INFO [main] c.b.o.BankingOperations [BankingOperations.java:264] - Customer details retrieval started
+2026-12-14 22:16:56,966 INFO [main] c.b.o.BankingOperations [BankingOperations.java:283] - Customer found successfully
+2026-12-14 22:16:56,977 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:56,979 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:56,979 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:16:56,980 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:16:56,980 WARN [main] c.b.o.BankingOperations [BankingOperations.java:975] - Invalid transaction filter selected
+2026-12-14 22:16:56,980 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:16:56,996 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:56,997 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:637] - Withdrawal database error. SQLState: 08003
+2026-12-14 22:16:57,008 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,012 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,013 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,016 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,017 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:57,023 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:16:57,039 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,045 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:225] - Account creation failed
+java.sql.SQLIntegrityConstraintViolationException: Cannot add or update a child row: a foreign key constraint fails (`bankingmanagementtest`.`accounts`, CONSTRAINT `fk_test_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`))
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createBankAccount(BankingOperations.java:175)
+	at BankingOperationsTest.testCreateBankAccountInvalidCustomer(BankingOperationsTest.java:911)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:94)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:47)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:70)
+	at org.eclipse.jdt.internal.junit5.runner.JUnit5TestReference.run(JUnit5TestReference.java:100)
+	at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:40)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:596)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:824)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:494)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:225)
+2026-12-14 22:16:57,055 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:16:57,055 WARN [main] c.b.o.BankingOperations [BankingOperations.java:687] - Unable to retrieve account balance
+2026-12-14 22:16:57,066 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:16:57,067 INFO [main] c.b.o.BankingOperations [BankingOperations.java:96] - Customer created successfully
+2026-12-14 22:16:57,067 INFO [main] c.b.o.BankingOperations [BankingOperations.java:54] - Customer creation started
+2026-12-14 22:16:57,068 ERROR [main] c.b.o.BankingOperations [BankingOperations.java:90] - Customer creation failed
+java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'duplicate6f17b6ee-b714-44b4-b605-7e2c248cc281@gmail.com' for key 'customers.email'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:113)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:938)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1106)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1045)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1369)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1030)
+	at com.banking.operations.BankingOperations.createCustomer(BankingOperations.java:77)
+	at BankingOperationsTest.testCreateCustomerDuplicateEmail(BankingOperationsTest.java:903)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:94)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:47)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:46)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:52)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:70)
+	at org.eclipse.jdt.internal.junit5.runner.JUnit5TestReference.run(JUnit5TestReference.java:100)
+	at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:40)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:596)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:824)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:494)
+	at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:225)
+2026-12-14 22:16:57,078 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,080 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,092 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,093 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,094 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:57,096 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:16:57,096 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:16:57,098 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:16:57,108 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,111 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,111 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:57,111 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:16:57,111 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:16:57,111 WARN [main] c.b.o.BankingOperations [BankingOperations.java:502] - Invalid withdrawal amount entered
+2026-12-14 22:16:57,113 INFO [main] c.b.o.BankingOperations [BankingOperations.java:611] - Withdrawal completed successfully
+2026-12-14 22:16:57,123 INFO [main] c.b.o.BankingOperations [BankingOperations.java:362] - Deposit operation started
+2026-12-14 22:16:57,124 WARN [main] c.b.o.BankingOperations [BankingOperations.java:451] - Deposit failed. Transaction rolled back
+2026-12-14 22:16:57,133 INFO [main] c.b.o.BankingOperations [BankingOperations.java:494] - Withdrawal operation started
+2026-12-14 22:16:57,134 WARN [main] c.b.o.BankingOperations [BankingOperations.java:621] - Withdrawal failed. Transaction rolled back
+2026-12-14 22:16:57,144 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,145 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,146 INFO [main] c.b.o.BankingOperations [BankingOperations.java:661] - Balance inquiry started
+2026-12-14 22:16:57,146 INFO [main] c.b.o.BankingOperations [BankingOperations.java:673] - Account balance retrieved successfully
+2026-12-14 22:16:57,156 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,158 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,160 INFO [main] c.b.o.BankingOperations [BankingOperations.java:113] - Bank account creation started
+2026-12-14 22:16:57,163 INFO [main] c.b.o.BankingOperations [BankingOperations.java:215] - Bank account created successfully
+2026-12-14 22:16:57,163 INFO [main] c.b.o.BankingOperations [BankingOperations.java:705] - Transfer operation started
+2026-12-14 22:16:57,165 INFO [main] c.b.o.BankingOperations [BankingOperations.java:857] - Transfer completed successfully
+2026-12-14 22:16:57,165 INFO [main] c.b.o.BankingOperations [BankingOperations.java:916] - Transaction history retrieval started
+2026-12-14 22:16:57,166 INFO [main] c.b.o.BankingOperations [BankingOperations.java:1053] - Transaction history displayed successfully
+2026-12-14 22:17:20,613 INFO [main] c.b.Main [Main.java:35] - Banking Management System started
+2026-12-14 22:17:20,834 INFO [main] c.b.Main [Main.java:52] - Database connection successful
+2026-12-14 22:17:20,836 WARN [main] c.b.Main [Main.java:121] - Invalid menu choice: 10
+2026-12-14 22:17:20,836 INFO [main] c.b.Main [Main.java:117] - Banking Management System exited
+2026-12-14 22:17:20,838 INFO [main] c.b.Main [Main.java:131] - Database connection closed
